@@ -25,9 +25,12 @@ const DESKTOP_LINK_ACTIVE =
 
 const MOBILE_LINK = "px-3 py-3.5 font-pixel text-[11px] border-b border-dashed border-line-2";
 
+/** Hueco que ocupa el sitio de la cuenta mientras se averigua si hay sesión. */
+const SKELETON = "block shrink-0 border border-line bg-bg-2 motion-safe:animate-pulse";
+
 export function Nav() {
   const pathname = usePathname();
-  const { user, logout } = useUser();
+  const { user, loading, logout } = useUser();
   const [open, setOpen] = useState(false);
   const active = activeSection(pathname);
   const close = () => setOpen(false);
@@ -69,7 +72,9 @@ export function Nav() {
           <span>CRÉDITOS · 03</span>
         </div>
 
-        {user ? (
+        {loading ? (
+          <span role="status" aria-label="Comprobando sesión" className={`${SKELETON} ml-4 h-[38px] w-[130px] max-[840px]:ml-0`} />
+        ) : user ? (
           <Button variant="ghost" className="ml-4 max-[840px]:ml-0" onClick={logout}>
             {user.name} ▾
           </Button>
@@ -114,7 +119,13 @@ export function Nav() {
           Acerca de
         </Link>
         <Link href="/login" onClick={close} className={mobileLink("auth")}>
-          {user ? "Cuenta" : "Iniciar Sesión"}
+          {loading ? (
+            <span aria-hidden="true" className={`${SKELETON} h-[11px] w-[120px]`} />
+          ) : user ? (
+            "Cuenta"
+          ) : (
+            "Iniciar Sesión"
+          )}
         </Link>
         <div className="flex-1" />
         <div className="pixel text-[9px] tracking-[0.16em] text-ink-faint">CRÉDITOS · 03</div>
