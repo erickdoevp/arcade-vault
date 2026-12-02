@@ -12,11 +12,24 @@ export type Game = {
   color: NeonColor;
   best: number;
   plays: string;
+  controls?: string; // si falta, la ficha muestra "TECLADO / TÁCTIL"
 };
 
 export type ScoreRow = { rank: number; name: string; score: number; date: string };
 
 export const GAMES: Game[] = [
+  {
+    id: "asteroides",
+    title: "ASTEROIDES",
+    short: "Rompe asteroides y sobrevive en el vacío.",
+    long: "Gira, propulsa y dispara en un espacio sin bordes: lo que sale por un lado vuelve por el otro. Cada asteroide grande se parte en trozos más rápidos. Atrapa el rombo 3x para lanzar disparos triples.",
+    cat: "SHOOTER",
+    cover: "cover-asteroides",
+    color: "cyan",
+    best: 36800,
+    plays: "10.3K",
+    controls: "TECLADO",
+  },
   {
     id: "bloque-buster",
     title: "BLOQUE BUSTER",
