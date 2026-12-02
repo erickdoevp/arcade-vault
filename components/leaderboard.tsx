@@ -34,10 +34,10 @@ function LeaderboardBody({ game }: { game: Game }) {
   if (!game.scoresEnabled) return <p className={`${MESSAGE} text-ink-dim`}>PRONTO</p>;
   if (state.status === "error") return <LoadError onRetry={retry} />;
   if (state.status === "loading") return <LeaderboardSkeleton />;
-  if (state.rows.length === 0) {
+  if (state.data.length === 0) {
     return <p className={`${MESSAGE} text-yellow`}>AÚN NO HAY MARCAS. ¡SÉ EL PRIMERO!</p>;
   }
-  return state.rows.map((row) => <LeaderboardRow key={row.userId} row={row} />);
+  return state.data.map((row) => <LeaderboardRow key={row.userId} row={row} />);
 }
 
 function LeaderboardRow({ row }: { row: ScoreRow }) {
