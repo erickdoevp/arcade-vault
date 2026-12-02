@@ -374,19 +374,25 @@ export function createAsteroids(
   }
 
   function onKeyDown(e: KeyboardEvent) {
-    if (phase === "over" || !GAME_KEYS.has(e.code)) return;
+    const isPauseKey = e.key.toLowerCase() === "p";
+    if (phase === "over" || (!isPauseKey && !GAME_KEYS.has(e.code))) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("input, textarea, select, [contenteditable]")) return;
     const onButton = target?.closest("button") != null;
     // Evita el scroll, salvo `Espacio` sobre un botón, que debe pulsarlo.
-    if (!(onButton && e.code === "Space")) e.preventDefault();
+    if (!isPauseKey && !(onButton && e.code === "Space")) e.preventDefault();
     if (onButton || target?.closest("a")) return;
 
     // Una tecla mantenida solo cuenta una vez.
     if (e.repeat || keys.has(e.code)) return;
 
+    if (isPauseKey) {
+      if (phase === "paused") resume();
+      else pause();
+      return;
+    }
     if (phase === "ready" && e.code === "Space") {
       start();
       return; // este `Espacio` empieza la partida, no dispara
@@ -400,6 +406,10 @@ export function createAsteroids(
     // macOS no avisa al soltar una tecla mientras Cmd está pulsada.
     if (e.key === "Meta") releaseKeys();
     keys.delete(e.code);
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) pause();
   }
 
   // ── Partida ──
@@ -622,10 +632,14 @@ export function createAsteroids(
     stopLoop();
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", pause);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   }
 
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", pause);
+  document.addEventListener("visibilitychange", onVisibilityChange);
   initGame();
   draw();
   emitHud();
