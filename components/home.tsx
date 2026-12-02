@@ -1,10 +1,13 @@
 import { ButtonLink } from "@/components/button";
 import { FeatureIcon } from "@/components/feature-icon";
 import { HomeSilhouettes } from "@/components/home-silhouettes";
+import { LoadError } from "@/components/load-error";
 import { MiniCard } from "@/components/mini-card";
 import { RevealObserver } from "@/components/reveal-observer";
-import { GAMES, type NeonColor } from "@/lib/games";
+import { attempt, getGames } from "@/lib/catalog";
+import type { NeonColor } from "@/lib/games";
 import Link from "next/link";
+import { Suspense } from "react";
 import { FAQ, FEATURES, HOME_STATS, PRICING_ITEMS, TICKER, TOP_TODAY } from "@/lib/home";
 
 const SECTION = "reveal mx-auto my-20 max-w-[1320px] px-8";
@@ -66,7 +69,33 @@ function SectionHead({ kicker, color, title }: { kicker: string; color: NeonColo
   );
 }
 
-/** Landing page (`/`). Static Server Component; ported from references/templates/home-about/home.jsx. */
+const PREVIEW_GRID =
+  "grid grid-cols-6 gap-4 max-[1100px]:grid-cols-[repeat(3,1fr)] max-[600px]:grid-cols-[repeat(2,1fr)]";
+
+/** Los 6 primeros juegos del catálogo. Es lo único de la portada que espera a Supabase. */
+async function GamesPreview() {
+  const games = await attempt(getGames);
+  if (!games.ok) return <LoadError />;
+  return (
+    <div className={PREVIEW_GRID}>
+      {games.data.slice(0, 6).map((g) => (
+        <MiniCard key={g.id} game={g} />
+      ))}
+    </div>
+  );
+}
+
+function GamesPreviewSkeleton() {
+  return (
+    <div className={PREVIEW_GRID}>
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className="aspect-[4/5] animate-pulse border border-line bg-bg-2" />
+      ))}
+    </div>
+  );
+}
+
+/** Landing page (`/`). Server Component; ported from references/templates/home-about/home.jsx. */
 export function Home() {
   return (
     <div className="fade-in relative">
@@ -126,11 +155,9 @@ export function Home() {
       {/* GAMES PREVIEW */}
       <section className={SECTION}>
         <SectionHead kicker="// 02" color="cyan" title="JUEGOS DISPONIBLES AHORA" />
-        <div className="grid grid-cols-6 gap-4 max-[1100px]:grid-cols-[repeat(3,1fr)] max-[600px]:grid-cols-[repeat(2,1fr)]">
-          {GAMES.slice(0, 6).map((g) => (
-            <MiniCard key={g.id} game={g} />
-          ))}
-        </div>
+        <Suspense fallback={<GamesPreviewSkeleton />}>
+          <GamesPreview />
+        </Suspense>
         <div className="mt-6 text-center">
           <ButtonLink href="/games" size="lg">
             VER TODOS LOS JUEGOS →

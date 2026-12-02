@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonLink } from "@/components/button";
 import { chipClasses } from "@/components/library";
 import { useUser } from "@/components/user-provider";
-import { GAMES, seededScores, type ScoreRow } from "@/lib/games";
+import { seededScores, type Game, type ScoreRow } from "@/lib/games";
 
 const fmt = (n: number) => n.toLocaleString("es-ES");
 
@@ -45,27 +44,18 @@ const TOP_SC = [
   "text-bronze [text-shadow:0_0_6px_rgba(0,245,255,0.4)]",
 ];
 
-export function HallOfFame() {
+export function HallOfFame({ games }: { games: Game[] }) {
   const { user } = useUser();
-  const [tab, setTab] = useState(GAMES[0].id);
+  const [tab, setTab] = useState(games[0].id);
   const rows = seededScores(tab.length * 23 + 7, 12);
-  const game = GAMES.find((g) => g.id === tab)!;
+  const game = games.find((g) => g.id === tab)!;
   const youRank = 8 + (tab.length % 4);
   const youScore = rows[5].score - 2400;
 
   return (
-    <div className="fade-in mx-auto mb-20 mt-8 max-w-[1200px] px-8 max-[720px]:px-4">
-      <div className="mb-7 text-center">
-        <h1 className="m-0 bg-[linear-gradient(180deg,var(--yellow),var(--magenta))] bg-clip-text font-pixel text-[clamp(24px,4.5vw,44px)] tracking-[0.08em] text-transparent drop-shadow-[0_0_14px_rgba(245,255,0,0.4)]">
-          SALÓN DE LA FAMA
-        </h1>
-        <p className="pixel mx-0 mb-0 mt-3 text-[10px] tracking-[0.1em] text-ink-dim">
-          LOS NOMBRES QUE NUNCA SE BORRAN DE LA PANTALLA
-        </p>
-      </div>
-
+    <>
       <div className="mb-[22px] flex flex-wrap justify-center gap-1.5">
-        {GAMES.map((g) => (
+        {games.map((g) => (
           <button key={g.id} type="button" className={chipClasses(tab === g.id)} onClick={() => setTab(g.id)}>
             {g.title}
           </button>
@@ -131,12 +121,6 @@ export function HallOfFame() {
           </>
         )}
       </div>
-
-      <div className="mt-8 text-center">
-        <ButtonLink href="/games" size="lg">
-          VOLVER A LA BIBLIOTECA
-        </ButtonLink>
-      </div>
-    </div>
+    </>
   );
 }

@@ -59,7 +59,7 @@ export function GameCard({ game }: { game: Game }) {
           <div className="flex flex-col font-mono text-[10px] uppercase tracking-[0.08em] text-ink-faint">
             <span>MEJOR PUNTUACIÓN</span>
             <b className="font-pixel text-[12px] tracking-[0.06em] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.6)]">
-              {game.best.toLocaleString("es-ES")}
+              —
             </b>
           </div>
           <span className={buttonClasses({ variant: PLAY_VARIANT[game.color] })}>JUGAR</span>

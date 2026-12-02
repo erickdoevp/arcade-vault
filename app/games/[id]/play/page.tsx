@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AsteroidsPlayer } from "@/components/asteroids-player";
 import { GamePlayer } from "@/components/game-player";
-import { GAMES, getGame } from "@/lib/games";
+import { LoadError } from "@/components/load-error";
+import { attempt, getGame, getGames } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return GAMES.map((g) => ({ id: g.id }));
+// Se lee de Supabase al compilar: sin conexión, `next build` falla.
+export async function generateStaticParams() {
+  return (await getGames()).map(({ id }) => ({ id }));
 }
 
 export default function GamePlayPage({ params }: PageProps<"/games/[id]/play">) {
@@ -18,7 +20,9 @@ export default function GamePlayPage({ params }: PageProps<"/games/[id]/play">) 
 
 async function GamePlay({ params }: { params: PageProps<"/games/[id]/play">["params"] }) {
   const { id } = await params;
-  const game = getGame(id);
+  const result = await attempt(() => getGame(id));
+  if (!result.ok) return <LoadError />;
+  const game = result.data;
   if (!game) notFound();
 
   if (game.id === "asteroides") return <AsteroidsPlayer game={game} />;
