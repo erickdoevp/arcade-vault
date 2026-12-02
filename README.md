@@ -37,7 +37,7 @@ Si falta `RESEND_API_KEY` o `CONTACT_TO_EMAIL`, el formulario muestra un error g
 
 ### Supabase
 
-El login usa [Supabase](https://supabase.com). Añade estas variables a `.env.local`:
+El login, el catálogo de juegos y las puntuaciones usan [Supabase](https://supabase.com). Añade estas variables a `.env.local`:
 
 | Variable | Obligatoria | Valor |
 | --- | --- | --- |
@@ -51,7 +51,11 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
 
 Estas dos claves pueden verse en el navegador: los permisos de la base de datos protegen los datos. **No uses ninguna clave secreta de Supabase.**
 
-Si faltan las variables, se puede jugar como invitado y el login muestra un error.
+Si faltan las variables o Supabase no responde:
+
+- `npm run build` falla, porque lee los juegos al compilar.
+- Con la web en marcha, si no hay una copia del catálogo en caché, sale `NO SE PUDO CARGAR` y un botón para reintentar. No se puede abrir ningún juego.
+- El login, los rankings y el guardado de puntuaciones muestran un error.
 
 ## Ajustes del panel de Supabase
 
@@ -68,6 +72,21 @@ En la sección Authentication:
 
 > **Aviso:** el correo de prueba de Supabase envía pocos mensajes y solo a miembros del equipo. Antes de abrir al público, configura un servicio de correo propio.
 
-La tabla `profiles` se crea con el SQL de `supabase/migrations/`.
+## Base de datos
+
+Todo se crea con el SQL de `supabase/migrations/`, en orden:
+
+| Nombre | Qué guarda o calcula |
+| --- | --- |
+| `profiles` | El nombre de cada jugador |
+| `games` | El catálogo de juegos |
+| `scores` | Cada puntuación enviada |
+| `leaderboard` (vista) | La mejor marca de cada jugador y su puesto |
+| `game_stats` (vista) | La mejor marca y el total de marcas de cada juego |
+
+- Solo se guardan puntuaciones en los juegos con `scores_enabled = true`, hasta su `max_score`.
+- Cada jugador debe esperar 10 segundos entre dos envíos.
+- Un cambio en `games` tarda cerca de una hora en verse en la web.
+- Un juego nuevo también necesita su portada y su código. Añádelo mediante una spec.
 
 ## Hola mundo
