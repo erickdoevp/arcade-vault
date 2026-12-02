@@ -1,4 +1,5 @@
 import { createBrowserClient } from '@supabase/ssr';
+import type { Database } from './database.types';
 
 /** Conexión desde el navegador. Devuelve null si faltan las variables. */
 export function createClient() {
@@ -6,5 +7,5 @@ export function createClient() {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return null;
 
-  return createBrowserClient(url, key);
+  return createBrowserClient<Database>(url, key);
 }
