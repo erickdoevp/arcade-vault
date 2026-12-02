@@ -1,6 +1,6 @@
 # SPEC 06 — Leaderboard real y tabla de juegos
 
-> **Estado:** Aprobada
+> **Estado:** Implementada
 > **Depende de:** SPEC 01, SPEC 02, SPEC 04, SPEC 05
 > **Fecha:** 2026-12-02
 > **Objetivo:** Guardar el catálogo y las puntuaciones en Supabase para mostrar rankings reales, empezando por ASTEROIDES.
@@ -331,52 +331,52 @@ El id de la partida se crea al abrir la ventana y no cambia al reintentar. Si es
 
 **Base de datos**
 
-- [ ] Los dos SQL del repo coinciden con las migraciones aplicadas.
-- [ ] `games` tiene 9 filas y solo `asteroides` tiene `scores_enabled = true`.
-- [ ] Supabase no muestra avisos de seguridad sobre las tablas, vistas y función nuevas.
-- [ ] Con la clave pública y sin sesión se pueden leer `games`, `scores`, `leaderboard` y `game_stats`.
-- [ ] Sin sesión no se puede guardar una marca.
-- [ ] Con sesión no se puede enviar `user_id` ni `created_at`, ni cambiar o borrar marcas o juegos.
-- [ ] Se rechazan 0 puntos, 1.000.001 puntos y cualquier marca de `caida`; se acepta 1.000.000.
-- [ ] Un segundo envío antes de 10 segundos se rechaza, también si los dos llegan a la vez.
-- [ ] Con dos marcas del mismo jugador, `leaderboard` muestra solo la mayor.
-- [ ] Con dos jugadores empatados, queda primero quien hizo la marca antes.
+- [x] Los dos SQL del repo coinciden con las migraciones aplicadas.
+- [x] `games` tiene 9 filas y solo `asteroides` tiene `scores_enabled = true`.
+- [x] Supabase no muestra avisos de seguridad sobre las tablas, vistas y función nuevas.
+- [x] Con la clave pública y sin sesión se pueden leer `games`, `scores`, `leaderboard` y `game_stats`.
+- [x] Sin sesión no se puede guardar una marca.
+- [x] Con sesión no se puede enviar `user_id` ni `created_at`, ni cambiar o borrar marcas o juegos.
+- [x] Se rechazan 0 puntos, 1.000.001 puntos y cualquier marca de `caida`; se acepta 1.000.000.
+- [x] Un segundo envío antes de 10 segundos se rechaza, también si los dos llegan a la vez.
+- [x] Con dos marcas del mismo jugador, `leaderboard` muestra solo la mayor.
+- [x] Con dos jugadores empatados, queda primero quien hizo la marca antes.
 
 **Guardar**
 
-- [ ] Con sesión, `GUARDAR PUNTUACIÓN` crea una sola fila con los puntos de la barra.
-- [ ] Mientras guarda, el botón está desactivado y dice `GUARDANDO…`.
-- [ ] Sin red aparece el error; al volver la red, el botón guarda la marca.
-- [ ] Si se guardó pero se perdió la respuesta, reintentar pasados 10 segundos muestra `PUNTUACIÓN GUARDADA` y no duplica la fila.
-- [ ] Guardar dos partidas en menos de 10 segundos muestra `ESPERA 10 SEGUNDOS Y REINTENTA`.
-- [ ] Un invitado ve el aviso y el enlace a `/login`, sin botón de guardar.
-- [ ] Terminar ASTEROIDES con 0 puntos muestra `SIN PUNTOS QUE GUARDAR`.
-- [ ] Terminar CAÍDA muestra `RANKING: PRONTO` y no envía nada a `scores`.
-- [ ] La ventana de fin no tiene campo de nombre.
+- [x] Con sesión, `GUARDAR PUNTUACIÓN` crea una sola fila con los puntos de la barra.
+- [x] Mientras guarda, el botón está desactivado y dice `GUARDANDO…`.
+- [x] Sin red aparece el error; al volver la red, el botón guarda la marca.
+- [x] Si se guardó pero se perdió la respuesta, reintentar pasados 10 segundos muestra `PUNTUACIÓN GUARDADA` y no duplica la fila.
+- [x] Guardar dos partidas en menos de 10 segundos muestra `ESPERA 10 SEGUNDOS Y REINTENTA`.
+- [x] Un invitado ve el aviso y el enlace a `/login`, sin botón de guardar.
+- [x] Terminar ASTEROIDES con 0 puntos muestra `SIN PUNTOS QUE GUARDAR`.
+- [x] Terminar CAÍDA muestra `RANKING: PRONTO` y no envía nada a `scores`.
+- [x] La ventana de fin no tiene campo de nombre.
 
 **Pantallas**
 
-- [ ] Tras guardar, la marca aparece al abrir la ficha y el Salón.
-- [ ] Sin marcas, ambos muestran `AÚN NO HAY MARCAS. ¡SÉ EL PRIMERO!`.
-- [ ] CAÍDA muestra `PRONTO` en la ficha y el Salón.
-- [ ] El podio con una sola marca muestra `---` en los otros dos puestos.
-- [ ] El Salón muestra la mejor marca y el puesto real del jugador conectado.
-- [ ] Cambiar rápido de pestaña nunca muestra el ranking de otro juego.
-- [ ] La biblioteca y la ficha muestran la mejor marca real; la ficha, también el total.
-- [ ] La portada muestra los 6 primeros juegos y sus demás bloques no cambian.
-- [ ] Buscar y filtrar en la biblioteca funciona como antes.
-- [ ] `/games/no-existe` muestra la página de «no encontrado».
-- [ ] Si falla el ranking, sale `NO SE PUDO CARGAR` y `REINTENTAR` lo carga al volver Supabase.
-- [ ] Si falla el catálogo y no hay copia en caché, pasa lo mismo en biblioteca, ficha, partida, Salón y bloque de juegos de la portada.
-- [ ] Cambiar un título en Supabase se ve en la web tras renovarse la caché.
+- [x] Tras guardar, la marca aparece al abrir la ficha y el Salón.
+- [x] Sin marcas, ambos muestran `AÚN NO HAY MARCAS. ¡SÉ EL PRIMERO!`.
+- [x] CAÍDA muestra `PRONTO` en la ficha y el Salón.
+- [x] El podio con una sola marca muestra `---` en los otros dos puestos.
+- [x] El Salón muestra la mejor marca y el puesto real del jugador conectado.
+- [x] Cambiar rápido de pestaña nunca muestra el ranking de otro juego.
+- [x] La biblioteca y la ficha muestran la mejor marca real; la ficha, también el total.
+- [x] La portada muestra los 6 primeros juegos y sus demás bloques no cambian.
+- [x] Buscar y filtrar en la biblioteca funciona como antes.
+- [x] `/games/no-existe` muestra la página de «no encontrado».
+- [x] Si falla el ranking, sale `NO SE PUDO CARGAR` y `REINTENTAR` lo carga al volver Supabase.
+- [x] Si falla el catálogo y no hay copia en caché, pasa lo mismo en biblioteca, ficha, partida, Salón y bloque de juegos de la portada.
+- [x] Cambiar un título en Supabase se ve en la web tras renovarse la caché.
 
 **General**
 
-- [ ] `npm run build` y `npm run lint` terminan sin errores.
-- [ ] Sin las variables de Supabase, `npm run build` falla con un error, porque no puede leer los juegos.
-- [ ] `seededScores` y `GAMES` no aparecen en `app`, `components` ni `lib`.
-- [ ] La consola no muestra errores ni avisos de hidratación en el uso normal.
-- [ ] A 375 px no hay scroll horizontal en la ficha, el Salón ni la ventana de fin.
+- [x] `npm run build` y `npm run lint` terminan sin errores.
+- [x] Sin las variables de Supabase, `npm run build` falla con un error, porque no puede leer los juegos.
+- [x] `seededScores` y `GAMES` no aparecen en `app`, `components` ni `lib`.
+- [x] La consola no muestra errores ni avisos de hidratación en el uso normal.
+- [x] A 375 px no hay scroll horizontal en la ficha, el Salón ni la ventana de fin.
 
 ---
 
@@ -409,7 +409,7 @@ El id de la partida se crea al abrir la ventana y no cambia al reintentar. Si es
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Alguien con conocimientos envía puntos falsos de hasta 1.000.000.      | Aceptado por ahora. El ranking no debe usarse para dar premios.                                |
 | Si Supabase falla y no hay copia en caché, no se puede abrir un juego. | Aceptado. Hay mensaje y botón para reintentar.                                                 |
-| Si Supabase no responde al compilar, no se puede publicar la web.    | Aceptado. Repetir la compilación cuando vuelva.                                               |
+| Si Supabase no responde al compilar, no se puede publicar la web.      | Aceptado. Repetir la compilación cuando vuelva.                                                |
 | Un fallo queda guardado en la caché.                                   | El error se captura fuera de la caché y las páginas esperan a la visita.                       |
 | Un juego nuevo en Supabase no tiene portada ni código.                 | Añadir juegos solo mediante una spec, con código y migración juntos.                           |
 | Leer el ranking se vuelve lento con muchas marcas.                     | Hay índices. Si pesa, guardar aparte la mejor marca en otra spec.                              |
