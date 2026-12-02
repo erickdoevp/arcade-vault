@@ -12,13 +12,15 @@ const HUD_LABEL = "font-mono text-[10px] uppercase tracking-[0.14em] text-ink-fa
 const HUD_VALUE = "font-pixel text-[16px]";
 
 export function GamePlayer({ game }: { game: Game }) {
-  const { user } = useUser();
+  const { user, loading } = useUser();
   const [run, setRun] = useState<Run>(INITIAL_RUN);
   const [lives, setLives] = useState(3);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
-  const [name, setName] = useState(user ? user.name : "INVITADO");
+  // null hasta que el jugador escribe otro nombre: así vale el de la sesión aunque tarde en cargar.
+  const [customName, setCustomName] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const name = customName ?? user?.name ?? (loading ? "" : "INVITADO");
 
   useEffect(() => {
     if (over || paused) return;
@@ -47,7 +49,7 @@ export function GamePlayer({ game }: { game: Game }) {
         <div className="flex flex-wrap gap-6">
           <div className="flex flex-col gap-1">
             <div className={HUD_LABEL}>Jugador</div>
-            <div className={`${HUD_VALUE} text-ink`}>{name}</div>
+            <div className={`${HUD_VALUE} text-ink`}>{name || "\u00a0"}</div>
           </div>
           <div className="flex flex-col gap-1">
             <div className={HUD_LABEL}>Puntuación</div>
@@ -122,7 +124,7 @@ export function GamePlayer({ game }: { game: Game }) {
               <div className="mb-3 mt-[22px] flex gap-2">
                 <input
                   value={name}
-                  onChange={(e) => setName(e.target.value.toUpperCase().slice(0, 10))}
+                  onChange={(e) => setCustomName(e.target.value.toUpperCase().slice(0, 10))}
                   placeholder="TUS INICIALES"
                   className="h-11 min-w-0 flex-1 border border-line bg-bg px-3 font-mono outline-0 focus:border-cyan focus:shadow-[0_0_10px_rgba(0,245,255,0.35)]"
                 />

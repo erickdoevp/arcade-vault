@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth-form";
+import { AUTH_ERRORS } from "@/lib/auth";
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -20,7 +21,7 @@ async function ConfirmNotice({ searchParams }: Pick<PageProps<"/login">, "search
 
   return (
     <p role="alert" className="mono mx-0 mb-0 mt-3 text-[12px] leading-normal text-magenta">
-      EL ENLACE NO ES VÁLIDO O YA CADUCÓ
+      {AUTH_ERRORS.link}
     </p>
   );
 }
