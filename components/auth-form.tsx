@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/button";
 import { useUser } from "@/components/user-provider";
 
@@ -13,7 +13,7 @@ const TAB = "cursor-pointer border-0 p-3 font-pixel text-[9px] tracking-[0.14em]
 const TAB_ON = "bg-[rgba(0,245,255,0.08)] text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.5)]";
 const TAB_OFF = "bg-transparent text-ink-dim";
 
-export function AuthForm() {
+export function AuthForm({ notice }: { notice?: ReactNode }) {
   const router = useRouter();
   const { login, logout } = useUser();
   const [tab, setTab] = useState<"in" | "up">("in");
@@ -91,6 +91,8 @@ export function AuthForm() {
               className={INPUT}
             />
           </div>
+
+          {notice}
 
           <Button type="submit" size="lg" className="mt-2 w-full">
             {tab === "in" ? "ENTRAR AL VAULT" : "CREAR Y JUGAR"}
