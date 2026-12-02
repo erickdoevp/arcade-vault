@@ -2,6 +2,7 @@ import { Button, ButtonLink } from "@/components/button";
 
 const HUD_LABEL = "font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint";
 const HUD_VALUE = "font-pixel text-[16px]";
+const HUD_BUTTON = "disabled:pointer-events-none disabled:opacity-40";
 
 type GameHudProps = {
   name: string;
@@ -9,12 +10,13 @@ type GameHudProps = {
   lives: number;
   level: number;
   paused: boolean;
+  disabled?: boolean; // desactiva PAUSA y FIN
   exitHref: string;
   onTogglePause: () => void;
   onEnd: () => void;
 };
 
-export function GameHud({ name, score, lives, level, paused, exitHref, onTogglePause, onEnd }: GameHudProps) {
+export function GameHud({ name, score, lives, level, paused, disabled, exitHref, onTogglePause, onEnd }: GameHudProps) {
   return (
     <div className="mb-[18px] flex flex-wrap items-center justify-between gap-4 border border-line bg-bg-2 px-[18px] py-3.5">
       <div className="flex flex-wrap gap-6">
@@ -42,10 +44,10 @@ export function GameHud({ name, score, lives, level, paused, exitHref, onToggleP
         </div>
       </div>
       <div className="flex gap-2.5">
-        <Button variant="yellow" onClick={onTogglePause}>
+        <Button variant="yellow" className={HUD_BUTTON} disabled={disabled} onClick={onTogglePause}>
           {paused ? "REANUDAR" : "PAUSA"}
         </Button>
-        <Button variant="magenta" onClick={onEnd}>
+        <Button variant="magenta" className={HUD_BUTTON} disabled={disabled} onClick={onEnd}>
           FIN
         </Button>
         <ButtonLink href={exitHref} variant="ghost">
