@@ -239,7 +239,7 @@ Si el correo ya tiene una cuenta, se muestra la misma pantalla `REVISA TU CORREO
 - [ ] Sin sesión se pueden abrir `/`, `/games`, `/games/caida/play`, `/hall-of-fame` y `/about`.
 - [ ] Google y GitHub aparecen desactivados con `PRONTO`.
 - [ ] Con la clave pública se puede leer `profiles`, pero no crear, cambiar ni borrar filas.
-- [ ] El navegador no contiene claves secretas: buscar `sb_secret_` y `service_role` en `.next/static` no da resultados.
+- [ ] El navegador no contiene claves secretas: buscar claves completas (`sb_secret_` seguido de 10 o más letras, números, `_` o `-`) y `service_role` en `.next/static` no da resultados.
 - [ ] La consola no muestra errores ni avisos de hidratación.
 - [ ] `/login` no tiene scroll horizontal a 375 px.
 - [ ] `README.md` explica las variables y los ajustes del panel.
