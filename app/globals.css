@@ -259,6 +259,22 @@
     text-shadow: 0 0 8px var(--yellow);
   }
 
+  .cover-asteroides { background: #000; }
+  .cover-asteroides::before,
+  .cover-asteroides::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: center / cover no-repeat;
+  }
+  .cover-asteroides::before {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' fill='none' stroke='%23ff006e' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'><path d='M62 30 92 38 108 64 98 80 103 98 76 110 52 100 34 104 22 74 38 60 34 42Z'/><path d='M244 106 268 98 286 114 282 128 292 144 272 162 250 156 238 162 226 138 234 126Z'/><path d='M238 34 254 30 264 44 256 58 242 54 232 46Z'/></svg>");
+    filter: drop-shadow(0 0 6px var(--magenta));
+  }
+  .cover-asteroides::after {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' fill='none' stroke='%2300f5ff' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'><g transform='translate(160 112) rotate(-32)'><path d='M0 -27 18 20 0 11 -18 20Z'/></g></svg>");
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+
   .cover-rana { background: linear-gradient(180deg,#001f2a,#0a0a18); }
   .cover-rana::after {
     content: "";

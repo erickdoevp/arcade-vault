@@ -46,7 +46,7 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
           <div className="flex flex-wrap gap-2">
             <span className={TAG}>{game.cat}</span>
             <span className={TAG}>1 JUGADOR</span>
-            <span className={TAG}>TECLADO / TÁCTIL</span>
+            <span className={TAG}>{game.controls ?? "TECLADO / TÁCTIL"}</span>
             <span className={TAG}>RETRO 1985</span>
           </div>
           <h2 className="neon-cyan m-0 font-pixel text-[clamp(20px,3vw,32px)] tracking-[0.06em]">{game.title}</h2>

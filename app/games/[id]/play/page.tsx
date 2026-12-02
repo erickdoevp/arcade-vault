@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { AsteroidsPlayer } from "@/components/asteroids-player";
 import { GamePlayer } from "@/components/game-player";
 import { GAMES, getGame } from "@/lib/games";
 
@@ -20,5 +21,6 @@ async function GamePlay({ params }: { params: PageProps<"/games/[id]/play">["par
   const game = getGame(id);
   if (!game) notFound();
 
+  if (game.id === "asteroides") return <AsteroidsPlayer game={game} />;
   return <GamePlayer game={game} />;
 }
