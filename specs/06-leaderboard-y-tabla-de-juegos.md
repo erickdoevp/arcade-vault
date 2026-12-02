@@ -226,10 +226,10 @@ Desaparecen `GAMES`, `seededScores`, la lista de jugadores inventados y los camp
 | Mejor marca y total      | Servidor     | Al abrir o recargar                   |
 | Ranking y tu mejor marca | Navegador    | Al abrir, recargar o cambiar de juego |
 
-- El catálogo se lee dentro de `<Suspense>`, después de `await connection()`. Así, compilar no depende de Supabase y un fallo no queda fijo en la página.
+- El catálogo se lee dentro de `<Suspense>`, después de `await connection()`. Así, un fallo no queda fijo en la página.
 - La caché no puede usar cookies. Por eso el catálogo usa una conexión pública sin sesión.
 - El error se captura fuera de la función en caché. Un fallo no se guarda.
-- Se quita `generateStaticParams` de la ficha y de la partida.
+- `generateStaticParams` de la ficha y de la partida lee los ids de Supabase al compilar. Sin Supabase, `npm run build` falla.
 
 ---
 
@@ -373,7 +373,7 @@ El id de la partida se crea al abrir la ventana y no cambia al reintentar. Si es
 **General**
 
 - [ ] `npm run build` y `npm run lint` terminan sin errores.
-- [ ] `npm run build` también pasa sin las variables de Supabase.
+- [ ] Sin las variables de Supabase, `npm run build` falla con un error, porque no puede leer los juegos.
 - [ ] `seededScores` y `GAMES` no aparecen en `app`, `components` ni `lib`.
 - [ ] La consola no muestra errores ni avisos de hidratación en el uso normal.
 - [ ] A 375 px no hay scroll horizontal en la ficha, el Salón ni la ventana de fin.
@@ -395,6 +395,7 @@ El id de la partida se crea al abrir la ventana y no cambia al reintentar. Si es
 - **Sí:** 1.000.000 de puntos y 10 segundos. Evitan abusos fáciles sin rechazar buenas partidas.
 - **No:** función con permisos de administrador para guardar. Basta con permisos limitados y un control al insertar.
 - **Sí:** catálogo en caché durante una hora. Cambia poco y las páginas cargan rápido.
+- **Sí:** leer los ids de Supabase al compilar. El menú necesita conocer la dirección de la página. Cambio acordado en el paso 2, a cambio de no poder compilar sin Supabase.
 - **Sí:** rankings desde el navegador. El Salón ya cambia de juego ahí y la sesión también está ahí.
 - **No:** Realtime por ahora.
 - **Sí:** mostrar `Marcas` en vez de `Partidas`. Solo se sabe cuántas puntuaciones se guardaron.
@@ -408,6 +409,7 @@ El id de la partida se crea al abrir la ventana y no cambia al reintentar. Si es
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Alguien con conocimientos envía puntos falsos de hasta 1.000.000.      | Aceptado por ahora. El ranking no debe usarse para dar premios.                                |
 | Si Supabase falla y no hay copia en caché, no se puede abrir un juego. | Aceptado. Hay mensaje y botón para reintentar.                                                 |
+| Si Supabase no responde al compilar, no se puede publicar la web.    | Aceptado. Repetir la compilación cuando vuelva.                                               |
 | Un fallo queda guardado en la caché.                                   | El error se captura fuera de la caché y las páginas esperan a la visita.                       |
 | Un juego nuevo en Supabase no tiene portada ni código.                 | Añadir juegos solo mediante una spec, con código y migración juntos.                           |
 | Leer el ranking se vuelve lento con muchas marcas.                     | Hay índices. Si pesa, guardar aparte la mejor marca en otra spec.                              |
