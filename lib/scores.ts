@@ -48,3 +48,57 @@ export async function submitScore({ id, gameId, score }: ScoreInput): Promise<Su
   }
   return { ok: false, detail: GENERIC_ERROR };
 }
+
+export type ScoreRow = { rank: number; userId: string; name: string; score: number; createdAt: string };
+
+const ROW_COLUMNS = "rank, user_id, username, score, created_at";
+
+/** En una vista, los tipos generados admiten null en todo. `leaderboard` nunca lo devuelve. */
+type LeaderboardRecord = {
+  rank: number | null;
+  user_id: string | null;
+  username: string | null;
+  score: number | null;
+  created_at: string | null;
+};
+
+function toScoreRow(r: LeaderboardRecord): ScoreRow {
+  return { rank: r.rank!, userId: r.user_id!, name: r.username!, score: r.score!, createdAt: r.created_at! };
+}
+
+/** Los mejores jugadores de un juego, cada uno con su mejor marca. Lanza un error si Supabase falla. */
+export async function fetchLeaderboard(gameId: string, limit: number): Promise<ScoreRow[]> {
+  const supabase = createClient();
+  if (!supabase) throw new Error("Faltan las variables de Supabase.");
+
+  const { data, error } = await supabase
+    .from("leaderboard")
+    .select(ROW_COLUMNS)
+    .eq("game_id", gameId)
+    .order("rank")
+    .limit(limit)
+    .abortSignal(AbortSignal.timeout(TIMEOUT_MS));
+  if (error) throw new Error(error.message);
+  return data.map(toScoreRow);
+}
+
+/** La mejor marca de un jugador y su puesto, o null si no tiene. Lanza un error si Supabase falla. */
+export async function fetchMyBest(gameId: string, userId: string): Promise<ScoreRow | null> {
+  const supabase = createClient();
+  if (!supabase) throw new Error("Faltan las variables de Supabase.");
+
+  const { data, error } = await supabase
+    .from("leaderboard")
+    .select(ROW_COLUMNS)
+    .eq("game_id", gameId)
+    .eq("user_id", userId)
+    .abortSignal(AbortSignal.timeout(TIMEOUT_MS))
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data && toScoreRow(data);
+}
+
+/** Fecha en formato dd/mm/aaaa. */
+export function formatScoreDate(createdAt: string): string {
+  return new Date(createdAt).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+}

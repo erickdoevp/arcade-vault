@@ -4,7 +4,6 @@ import { ButtonLink } from "@/components/button";
 import { Leaderboard } from "@/components/leaderboard";
 import { LoadError } from "@/components/load-error";
 import { attempt, getGame, getGames } from "@/lib/catalog";
-import { seededScores } from "@/lib/games";
 
 // Se lee de Supabase al compilar: sin conexión, `next build` falla.
 export async function generateStaticParams() {
@@ -38,8 +37,6 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
   if (!result.ok) return <LoadError />;
   const game = result.data;
   if (!game) notFound();
-
-  const scores = seededScores(id.length * 17 + 3, 10);
 
   return (
     <div className="fade-in mx-auto my-12 grid max-w-[1320px] grid-cols-[1.4fr_1fr] gap-8 px-8 max-[900px]:grid-cols-1 max-[720px]:my-6 max-[720px]:px-4">
@@ -84,7 +81,7 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
       </div>
 
       <aside>
-        <Leaderboard scores={scores} />
+        <Leaderboard game={game} />
       </aside>
     </div>
   );
