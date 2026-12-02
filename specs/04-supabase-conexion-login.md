@@ -1,6 +1,6 @@
 # SPEC 04 — Conexión con Supabase y login real
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-02
 > **Objetivo:** Conectar Arcade Vault con Supabase para que cualquier jugador pueda crear una cuenta real, confirmar su correo, entrar y seguir conectado al recargar.
@@ -217,32 +217,32 @@ Si el correo ya tiene una cuenta, se muestra la misma pantalla `REVISA TU CORREO
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` y `npm run lint` terminan sin errores.
-- [ ] El archivo SQL del repo coincide con la migración aplicada en Supabase.
-- [ ] Supabase no muestra avisos de seguridad sobre `profiles` ni `handle_new_user`.
-- [ ] Crear una cuenta válida muestra `REVISA TU CORREO` y crea una fila en `profiles`.
-- [ ] El nombre `px_kai` se guarda como `PX_KAI`.
-- [ ] Los nombres `AB`, `NIÑO` y `PX KAI` muestran el error de usuario y no llaman a Supabase.
-- [ ] Una contraseña de 11 caracteres se rechaza al crear cuenta; una de 12 se acepta.
-- [ ] Supabase también rechaza una contraseña de 11 caracteres enviada sin pasar por el formulario.
-- [ ] Un nombre repetido muestra `ESE NOMBRE YA ESTÁ OCUPADO` y no crea otra cuenta.
-- [ ] Registrar un correo ya confirmado muestra `REVISA TU CORREO` y no crea otra cuenta.
-- [ ] Entrar sin confirmar el correo muestra `CONFIRMA TU CORREO ANTES DE ENTRAR`.
-- [ ] El enlace del correo inicia sesión y lleva a `/games`.
-- [ ] Un enlace inválido lleva a `/login` y muestra el aviso.
-- [ ] Una contraseña incorrecta muestra `CORREO O CONTRASEÑA INCORRECTOS`.
-- [ ] Durante el envío, el botón está desactivado y los campos no se pueden editar.
-- [ ] Al recargar, el jugador sigue conectado y nunca aparece `Iniciar Sesión` en el menú.
-- [ ] Con sesión, recargar `/games/caida/play` muestra el nombre del jugador en el HUD.
-- [ ] Pulsar el nombre cierra la sesión; al recargar sigue cerrada.
-- [ ] `JUGAR COMO INVITADO` cierra la sesión y lleva a `/games`.
-- [ ] Sin sesión se pueden abrir `/`, `/games`, `/games/caida/play`, `/hall-of-fame` y `/about`.
-- [ ] Google y GitHub aparecen desactivados con `PRONTO`.
-- [ ] Con la clave pública se puede leer `profiles`, pero no crear, cambiar ni borrar filas.
-- [ ] El navegador no contiene claves secretas: buscar claves completas (`sb_secret_` seguido de 10 o más letras, números, `_` o `-`) y `service_role` en `.next/static` no da resultados.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `/login` no tiene scroll horizontal a 375 px.
-- [ ] `README.md` explica las variables y los ajustes del panel.
+- [x] `npm run build` y `npm run lint` terminan sin errores.
+- [x] El archivo SQL del repo coincide con la migración aplicada en Supabase.
+- [x] Supabase no muestra avisos de seguridad sobre `profiles` ni `handle_new_user`.
+- [x] Crear una cuenta válida muestra `REVISA TU CORREO` y crea una fila en `profiles`.
+- [x] El nombre `px_kai` se guarda como `PX_KAI`.
+- [x] Los nombres `AB`, `NIÑO` y `PX KAI` muestran el error de usuario y no llaman a Supabase.
+- [x] Una contraseña de 11 caracteres se rechaza al crear cuenta; una de 12 se acepta.
+- [x] Supabase también rechaza una contraseña de 11 caracteres enviada sin pasar por el formulario.
+- [x] Un nombre repetido muestra `ESE NOMBRE YA ESTÁ OCUPADO` y no crea otra cuenta.
+- [x] Registrar un correo ya confirmado muestra `REVISA TU CORREO` y no crea otra cuenta.
+- [x] Entrar sin confirmar el correo muestra `CONFIRMA TU CORREO ANTES DE ENTRAR`.
+- [x] El enlace del correo inicia sesión y lleva a `/games`.
+- [x] Un enlace inválido lleva a `/login` y muestra el aviso.
+- [x] Una contraseña incorrecta muestra `CORREO O CONTRASEÑA INCORRECTOS`.
+- [x] Durante el envío, el botón está desactivado y los campos no se pueden editar.
+- [x] Al recargar, el jugador sigue conectado y nunca aparece `Iniciar Sesión` en el menú.
+- [x] Con sesión, recargar `/games/caida/play` muestra el nombre del jugador en el HUD.
+- [x] Pulsar el nombre cierra la sesión; al recargar sigue cerrada.
+- [x] `JUGAR COMO INVITADO` cierra la sesión y lleva a `/games`.
+- [x] Sin sesión se pueden abrir `/`, `/games`, `/games/caida/play`, `/hall-of-fame` y `/about`.
+- [x] Google y GitHub aparecen desactivados con `PRONTO`.
+- [x] Con la clave pública se puede leer `profiles`, pero no crear, cambiar ni borrar filas.
+- [x] El navegador no contiene claves secretas: buscar claves completas (`sb_secret_` seguido de 10 o más letras, números, `_` o `-`) y `service_role` en `.next/static` no da resultados.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `/login` no tiene scroll horizontal a 375 px.
+- [x] `README.md` explica las variables y los ajustes del panel.
 
 ---
 
