@@ -14,6 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      games: {
+        Row: {
+          cat: string
+          color: string
+          controls: string
+          cover: string
+          id: string
+          long: string
+          max_score: number | null
+          scores_enabled: boolean
+          short: string
+          sort_order: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          cat: string
+          color: string
+          controls?: string
+          cover: string
+          id: string
+          long: string
+          max_score?: number | null
+          scores_enabled?: boolean
+          short: string
+          sort_order: number
+          title: string
+        }
+        Update: {
+          cat?: string
+          color?: string
+          controls?: string
+          cover?: string
+          id?: string
+          long?: string
+          max_score?: number | null
+          scores_enabled?: boolean
+          short?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
