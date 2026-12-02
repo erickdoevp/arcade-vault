@@ -40,6 +40,32 @@ const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const randInt = (min: number, max: number) => Math.floor(rand(min, max + 1));
 
+// ── Aspecto ──────────────────────────────────────────────────────────────────
+
+// Los colores salen de las variables CSS de la plataforma.
+type Theme = { cyan: string; magenta: string; yellow: string; font: string };
+
+const FLAME = "rgba(255, 130, 0, 0.85)";
+const GLOW = 10; // radio del brillo, en unidades del mundo
+const MAX_DPR = 2;
+
+function readTheme(el: Element): Theme {
+  const css = getComputedStyle(el);
+  const read = (name: string) => css.getPropertyValue(name).trim();
+  return {
+    cyan: read("--cyan"),
+    magenta: read("--magenta"),
+    yellow: read("--yellow"),
+    font: read("--pixel") || "monospace",
+  };
+}
+
+// `shadowBlur` ignora la escala del canvas, así que se aplica a mano.
+function setGlow(ctx: Ctx, color: string) {
+  ctx.shadowColor = color;
+  ctx.shadowBlur = GLOW * ctx.getTransform().a;
+}
+
 // ── Balas ────────────────────────────────────────────────────────────────────
 
 const BULLET_SPEED = 520;
@@ -67,8 +93,8 @@ class Bullet {
     if (this.ttl <= 0) this.dead = true;
   }
 
-  draw(ctx: Ctx) {
-    ctx.fillStyle = "#fff";
+  draw(ctx: Ctx, theme: Theme) {
+    ctx.fillStyle = theme.yellow;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -124,12 +150,12 @@ class Asteroid {
     return [new Asteroid(this.x, this.y, size), new Asteroid(this.x, this.y, size)];
   }
 
-  draw(ctx: Ctx) {
+  draw(ctx: Ctx, theme: Theme) {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.rot);
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = theme.magenta;
+    ctx.lineWidth = 2;
     ctx.lineJoin = "round";
     ctx.beginPath();
     for (const [x, y] of this.verts) ctx.lineTo(x, y);
@@ -165,7 +191,7 @@ class PowerUp {
     if (this.ttl <= 0) this.dead = true;
   }
 
-  draw(ctx: Ctx) {
+  draw(ctx: Ctx, theme: Theme) {
     if (this.ttl < 2 && Math.floor(this.ttl * 8) % 2 === 0) return;
     // El latido usa el tiempo del juego: en pausa también se congela.
     const pulse = 0.85 + Math.sin(this.ttl / 0.15) * 0.15;
@@ -173,12 +199,12 @@ class PowerUp {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(Math.PI / 4);
-    ctx.strokeStyle = "#0ff";
+    ctx.strokeStyle = theme.yellow;
     ctx.lineWidth = 2;
     ctx.strokeRect(-r, -r, r * 2, r * 2);
     ctx.restore();
-    ctx.fillStyle = "#0ff";
-    ctx.font = "bold 12px monospace";
+    ctx.fillStyle = theme.yellow;
+    ctx.font = `8px ${theme.font}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("3x", this.x, this.y);
@@ -250,7 +276,7 @@ class Ship {
     return spread.map((s) => new Bullet(ox, oy, this.angle + s));
   }
 
-  draw(ctx: Ctx) {
+  draw(ctx: Ctx, theme: Theme) {
     if (this.dead) return;
     // Parpadeo mientras no recibe daño
     if (this.invincible > 0 && Math.floor(this.invincible * 8) % 2 === 0) return;
@@ -258,8 +284,8 @@ class Ship {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle);
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = theme.cyan;
+    ctx.lineWidth = 2;
     ctx.lineJoin = "round";
 
     // Silueta clásica: triángulo con muesca trasera
@@ -277,7 +303,8 @@ class Ship {
       ctx.moveTo(-8, -4);
       ctx.lineTo(-8 - rand(6, 14), 0);
       ctx.lineTo(-8, 4);
-      ctx.strokeStyle = "rgba(255, 130, 0, 0.85)";
+      ctx.strokeStyle = FLAME;
+      setGlow(ctx, FLAME);
       ctx.stroke();
     }
 
@@ -297,6 +324,7 @@ class Particle {
   constructor(
     public x: number,
     public y: number,
+    private color: "cyan" | "magenta",
   ) {
     const angle = rand(0, Math.PI * 2);
     const speed = rand(30, 130);
@@ -311,14 +339,20 @@ class Particle {
     if (this.ttl <= 0) this.dead = true;
   }
 
-  draw(ctx: Ctx) {
-    const alpha = Math.max(0, this.ttl / this.life);
-    ctx.strokeStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
-    ctx.lineWidth = 1;
+  draw(ctx: Ctx, theme: Theme) {
+    ctx.strokeStyle = theme[this.color];
     ctx.beginPath();
     ctx.moveTo(this.x, this.y);
     ctx.lineTo(this.x - this.vx * 0.05, this.y - this.vy * 0.05);
+    // El brillo es un trazo ancho y tenue: más barato que una sombra por partícula.
+    const alpha = Math.max(0, this.ttl / this.life);
+    ctx.globalAlpha = alpha * 0.25;
+    ctx.lineWidth = 5;
     ctx.stroke();
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -331,8 +365,7 @@ export function createAsteroids(
   const context = canvas.getContext("2d");
   if (!context) throw new Error("El navegador no permite dibujar en canvas 2D");
   const ctx: Ctx = context;
-  canvas.width = W;
-  canvas.height = H;
+  const theme = readTheme(canvas);
 
   let phase: AsteroidsPhase = "ready";
   let ship = new Ship();
@@ -452,12 +485,12 @@ export function createAsteroids(
     spawnAsteroids(3 + level);
   }
 
-  function explode(x: number, y: number, count: number) {
-    for (let i = 0; i < count; i++) particles.push(new Particle(x, y));
+  function explode(x: number, y: number, count: number, color: "cyan" | "magenta") {
+    for (let i = 0; i < count; i++) particles.push(new Particle(x, y, color));
   }
 
   function killShip() {
-    explode(ship.x, ship.y, 14);
+    explode(ship.x, ship.y, 14, "cyan");
     ship.dead = true;
     lives--;
     if (lives <= 0) {
@@ -532,7 +565,7 @@ export function createAsteroids(
         b.dead = true;
         a.dead = true;
         score += POINTS[a.size];
-        explode(a.x, a.y, a.size * 5);
+        explode(a.x, a.y, a.size * 5, "magenta");
         pieces.push(...a.split());
         if (!powerUpSpawned) {
           killsSinceSpawn++;
@@ -548,22 +581,43 @@ export function createAsteroids(
   }
 
   // ── Dibujar ──
+  let dpr = 0;
+
+  // Ajusta los píxeles del canvas a su tamaño real. El mundo sigue midiendo 800 × 600.
+  function fit() {
+    dpr = window.devicePixelRatio;
+    const scale = (canvas.clientWidth * Math.min(dpr, MAX_DPR)) / W;
+    if (scale === 0) return; // oculto
+    const width = Math.round(W * scale);
+    const height = Math.round(H * scale);
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
+    draw(); // cambiar el tamaño borra el canvas
+  }
+
   function draw() {
+    if (window.devicePixelRatio !== dpr) fit();
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, W, H);
 
-    particles.forEach((p) => p.draw(ctx));
-    asteroids.forEach((a) => a.draw(ctx));
-    powerUps.forEach((p) => p.draw(ctx));
-    bullets.forEach((b) => b.draw(ctx));
-    ship.draw(ctx);
+    particles.forEach((p) => p.draw(ctx, theme));
+    setGlow(ctx, theme.magenta);
+    asteroids.forEach((a) => a.draw(ctx, theme));
+    setGlow(ctx, theme.yellow);
+    powerUps.forEach((p) => p.draw(ctx, theme));
+    bullets.forEach((b) => b.draw(ctx, theme));
+    setGlow(ctx, theme.cyan);
+    ship.draw(ctx, theme);
 
     if (ship.tripleShot > 0 && phase !== "over") {
-      ctx.font = "15px monospace";
+      ctx.font = `12px ${theme.font}`;
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#0ff";
-      ctx.fillText(`3x  ${ship.tripleShot.toFixed(1)}s`, 14, 26);
+      ctx.fillStyle = theme.cyan;
+      ctx.fillText(`3x ${ship.tripleShot.toFixed(1)}s`, 20, 34);
     }
   }
 
@@ -630,6 +684,7 @@ export function createAsteroids(
 
   function destroy() {
     stopLoop();
+    resizeObserver.disconnect();
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
     window.removeEventListener("blur", pause);
@@ -641,7 +696,10 @@ export function createAsteroids(
   window.addEventListener("blur", pause);
   document.addEventListener("visibilitychange", onVisibilityChange);
   initGame();
+  fit();
   draw();
+  const resizeObserver = new ResizeObserver(fit);
+  resizeObserver.observe(canvas);
   emitHud();
 
   return { start, pause, resume, end, destroy };

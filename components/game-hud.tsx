@@ -43,7 +43,7 @@ export function GameHud({ name, score, lives, level, paused, disabled, exitHref,
           </div>
         </div>
       </div>
-      <div className="flex gap-2.5">
+      <div className="flex flex-wrap gap-2.5 max-[420px]:[&>*]:px-3">
         <Button variant="yellow" className={HUD_BUTTON} disabled={disabled} onClick={onTogglePause}>
           {paused ? "REANUDAR" : "PAUSA"}
         </Button>
