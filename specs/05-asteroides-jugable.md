@@ -1,6 +1,6 @@
 # SPEC 05 — ASTEROIDES, el primer juego real
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 04
 > **Fecha:** 2026-12-02
 > **Objetivo:** Añadir ASTEROIDES al catálogo como el primer juego que se puede jugar de verdad, adaptando el de `references/started-games/02-asteroids/`.
