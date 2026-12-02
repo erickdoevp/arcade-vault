@@ -152,7 +152,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* GAMES PREVIEW */}
+      {/* VISTA PREVIA DE JUEGOS */}
       <section className={SECTION}>
         <SectionHead kicker="// 02" color="cyan" title="JUEGOS DISPONIBLES AHORA" />
         <Suspense fallback={<GamesPreviewSkeleton />}>
