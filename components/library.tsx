@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GameCard } from "@/components/game-card";
+import { GameCard, type StatsPromise } from "@/components/game-card";
 import { CATS, type CategoryFilter, type Game } from "@/lib/games";
 
 /** Category/filter chip. Also used by the Hall of Fame game tabs. */
@@ -11,7 +11,7 @@ export function chipClasses(active: boolean) {
   }`;
 }
 
-export function Library({ games }: { games: Game[] }) {
+export function Library({ games, stats }: { games: Game[]; stats: StatsPromise }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<CategoryFilter>("TODOS");
 
@@ -47,7 +47,7 @@ export function Library({ games }: { games: Game[] }) {
 
       <div className="mx-auto mb-20 mt-8 grid max-w-[1320px] grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-[22px] px-8 max-[720px]:px-4">
         {filtered.map((g) => (
-          <GameCard key={g.id} game={g} />
+          <GameCard key={g.id} game={g} stats={stats} />
         ))}
         {filtered.length === 0 && (
           <div className="col-span-full p-20 text-center text-ink-faint">

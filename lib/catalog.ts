@@ -36,6 +36,23 @@ export async function getGame(id: string): Promise<Game | undefined> {
   return (await getGames()).find((g) => g.id === id);
 }
 
+export type GameStats = { best: number; total: number };
+
+/** Mejor marca y total de marcas de cada juego que tiene alguna. Sin caché. Lanza un error si Supabase falla. */
+export async function getGameStats(): Promise<Record<string, GameStats>> {
+  const supabase = createPublicClient();
+  if (!supabase) throw new Error("Faltan las variables de Supabase.");
+
+  const { data, error } = await supabase
+    .from("game_stats")
+    .select("game_id, best, total")
+    .abortSignal(AbortSignal.timeout(TIMEOUT_MS));
+  if (error) throw new Error(`No se pudieron leer los datos de los juegos: ${error.message}`);
+
+  // En una vista, los tipos generados admiten null en todo. `game_stats` nunca lo devuelve.
+  return Object.fromEntries(data.map((r) => [r.game_id!, { best: r.best!, total: r.total! }]));
+}
+
 /**
  * Ejecuta una lectura en cada visita y convierte el fallo en un resultado.
  * Espera a la visita para que un fallo al compilar no quede fijo en la página.

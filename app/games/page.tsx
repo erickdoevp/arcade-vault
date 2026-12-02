@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Library } from "@/components/library";
 import { LoadError } from "@/components/load-error";
-import { attempt, getGames } from "@/lib/catalog";
+import { attempt, getGameStats, getGames } from "@/lib/catalog";
 
 export default function GamesPage() {
   return (
@@ -25,7 +25,9 @@ export default function GamesPage() {
 async function LibraryLoader() {
   const games = await attempt(getGames);
   if (!games.ok) return <LoadError />;
-  return <Library games={games.data} />;
+  // Sin await: las tarjetas se ven ya y la mejor marca llega después. Nunca falla.
+  const stats = attempt(getGameStats).then((r) => (r.ok ? r.data : null));
+  return <Library games={games.data} stats={stats} />;
 }
 
 function LibrarySkeleton() {

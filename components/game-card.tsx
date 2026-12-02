@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type MouseEvent } from "react";
+import { Suspense, use, useRef, type MouseEvent } from "react";
 import { buttonClasses, type ButtonVariant } from "@/components/button";
+import type { GameStats } from "@/lib/catalog";
 import type { Game } from "@/lib/games";
+
+/** Datos de cada juego, o null si no se pudieron leer. */
+export type StatsPromise = Promise<Record<string, GameStats> | null>;
 
 const PLAY_VARIANT: Record<Game["color"], ButtonVariant> = {
   cyan: "cyan",
@@ -12,7 +16,7 @@ const PLAY_VARIANT: Record<Game["color"], ButtonVariant> = {
   yellow: "yellow",
 };
 
-export function GameCard({ game }: { game: Game }) {
+export function GameCard({ game, stats }: { game: Game; stats: StatsPromise }) {
   const tiltRef = useRef<HTMLAnchorElement>(null);
 
   const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -59,7 +63,9 @@ export function GameCard({ game }: { game: Game }) {
           <div className="flex flex-col font-mono text-[10px] uppercase tracking-[0.08em] text-ink-faint">
             <span>MEJOR PUNTUACIÓN</span>
             <b className="font-pixel text-[12px] tracking-[0.06em] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.6)]">
-              —
+              <Suspense fallback="—">
+                <BestScore gameId={game.id} stats={stats} />
+              </Suspense>
             </b>
           </div>
           <span className={buttonClasses({ variant: PLAY_VARIANT[game.color] })}>JUGAR</span>
@@ -67,4 +73,8 @@ export function GameCard({ game }: { game: Game }) {
       </div>
     </Link>
   );
+}
+
+function BestScore({ gameId, stats }: { gameId: string; stats: StatsPromise }) {
+  return use(stats)?.[gameId]?.best.toLocaleString("es-ES") ?? "—";
 }
