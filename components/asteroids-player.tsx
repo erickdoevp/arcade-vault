@@ -25,9 +25,7 @@ export function AsteroidsPlayer({ game }: { game: Game }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<AsteroidsEngine>(null);
   const [hud, setHud] = useState<AsteroidsHud>(INITIAL_HUD);
-  // null hasta que el jugador escribe otro nombre: así vale el de la sesión aunque tarde en cargar.
-  const [customName, setCustomName] = useState<string | null>(null);
-  const name = customName ?? user?.name ?? (loading ? "" : "INVITADO");
+  const name = user?.name ?? (loading ? "" : "INVITADO");
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -111,9 +109,8 @@ export function AsteroidsPlayer({ game }: { game: Game }) {
 
       {hud.phase === "over" && (
         <GameOverModal
+          game={game}
           score={hud.score}
-          name={name}
-          onNameChange={setCustomName}
           onRestart={() => engineRef.current?.start()}
         />
       )}
