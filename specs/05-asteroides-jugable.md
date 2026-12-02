@@ -206,35 +206,35 @@ Todos los demás números se copian tal cual.
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` y `npm run lint` terminan sin errores.
-- [ ] `/games` muestra 9 juegos y ASTEROIDES es el primero.
-- [ ] Buscar `asteroides` o filtrar por `SHOOTER` muestra el juego.
-- [ ] La ficha de ASTEROIDES muestra `TECLADO`; la de ROCAS, `TECLADO / TÁCTIL`.
-- [ ] `/games/rocas/play` sigue mostrando la simulación, con pausa, fin y reinicio.
-- [ ] Al abrir la partida se ve la pantalla de inicio y nada se mueve hasta pulsar `Espacio`.
-- [ ] El `Espacio` que empieza la partida no dispara.
-- [ ] Las flechas giran y propulsan la nave; `Espacio` dispara una vez por pulsación.
-- [ ] La nave, las balas y los asteroides vuelven por el borde contrario.
-- [ ] Romper un asteroide grande suma 20 y deja 2 medianos; uno mediano suma 50 y deja 2 pequeños; uno pequeño suma 100 y no deja nada.
-- [ ] Al romper todos en el nivel 1, la barra muestra `02` y salen 5 asteroides grandes.
-- [ ] Chocar resta una vida; la nave reaparece a los 2 segundos y parpadea 3 segundos sin recibir daño.
-- [ ] El rombo `3x` sale como muy tarde con el quinto asteroide roto del nivel y solo una vez por nivel.
-- [ ] Tocar el rombo da 3 balas por disparo durante 5 segundos, con el contador a la vista.
-- [ ] Puntos, vidas y nivel solo aparecen en la barra.
-- [ ] El botón `PAUSA` y la tecla `P` congelan y reanudan; el disparo triple tampoco avanza en pausa.
-- [ ] Cambiar de pestaña o de ventana pausa la partida; al volver sigue en pausa.
-- [ ] Tras pulsar `REANUDAR` con el ratón, `Espacio` dispara y no pausa.
-- [ ] Pausar con una flecha pulsada no deja la nave girando al volver.
-- [ ] Perder la tercera vida abre la ventana de fin con los puntos de la barra.
-- [ ] Pulsar `FIN` durante la partida o la pausa abre la misma ventana.
-- [ ] En la ventana de fin se puede escribir `P` en el nombre y sus botones funcionan con `Espacio`.
-- [ ] `JUGAR DE NUEVO` empieza con 0 puntos, 3 vidas, nivel 1 y sin disparo triple.
-- [ ] `GUARDAR PUNTUACIÓN` muestra el mensaje y no hace peticiones de red.
-- [ ] Salir y volver a entrar cinco veces no acelera el juego ni repite los disparos.
-- [ ] Con una pantalla táctil emulada se ve `NECESITAS UN TECLADO PARA JUGAR`.
-- [ ] A 375 px no hay scroll horizontal en la ficha ni en la partida.
-- [ ] Las flechas y `Espacio` no mueven la página durante la partida.
-- [ ] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run build` y `npm run lint` terminan sin errores.
+- [x] `/games` muestra 9 juegos y ASTEROIDES es el primero.
+- [x] Buscar `asteroides` o filtrar por `SHOOTER` muestra el juego.
+- [x] La ficha de ASTEROIDES muestra `TECLADO`; la de ROCAS, `TECLADO / TÁCTIL`.
+- [x] `/games/rocas/play` sigue mostrando la simulación, con pausa, fin y reinicio.
+- [x] Al abrir la partida se ve la pantalla de inicio y nada se mueve hasta pulsar `Espacio`.
+- [x] El `Espacio` que empieza la partida no dispara.
+- [x] Las flechas giran y propulsan la nave; `Espacio` dispara una vez por pulsación.
+- [x] La nave, las balas y los asteroides vuelven por el borde contrario.
+- [x] Romper un asteroide grande suma 20 y deja 2 medianos; uno mediano suma 50 y deja 2 pequeños; uno pequeño suma 100 y no deja nada.
+- [x] Al romper todos en el nivel 1, la barra muestra `02` y salen 5 asteroides grandes.
+- [x] Chocar resta una vida; la nave reaparece a los 2 segundos y parpadea 3 segundos sin recibir daño.
+- [x] El rombo `3x` sale como muy tarde con el quinto asteroide roto del nivel y solo una vez por nivel.
+- [x] Tocar el rombo da 3 balas por disparo durante 5 segundos, con el contador a la vista.
+- [x] Puntos, vidas y nivel solo aparecen en la barra.
+- [x] El botón `PAUSA` y la tecla `P` congelan y reanudan; el disparo triple tampoco avanza en pausa.
+- [x] Cambiar de pestaña o de ventana pausa la partida; al volver sigue en pausa.
+- [x] Tras pulsar `REANUDAR` con el ratón, `Espacio` dispara y no pausa.
+- [x] Pausar con una flecha pulsada no deja la nave girando al volver.
+- [x] Perder la tercera vida abre la ventana de fin con los puntos de la barra.
+- [x] Pulsar `FIN` durante la partida o la pausa abre la misma ventana.
+- [x] En la ventana de fin se puede escribir `P` en el nombre y sus botones funcionan con `Espacio`.
+- [x] `JUGAR DE NUEVO` empieza con 0 puntos, 3 vidas, nivel 1 y sin disparo triple.
+- [x] `GUARDAR PUNTUACIÓN` muestra el mensaje y no hace peticiones de red.
+- [x] Salir y volver a entrar cinco veces no acelera el juego ni repite los disparos.
+- [x] Con una pantalla táctil emulada se ve `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] A 375 px no hay scroll horizontal en la ficha ni en la partida.
+- [x] Las flechas y `Espacio` no mueven la página durante la partida.
+- [x] La consola no muestra errores ni avisos de hidratación.
 
 ---
 
