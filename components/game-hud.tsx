@@ -7,7 +7,7 @@ const HUD_BUTTON = "disabled:pointer-events-none disabled:opacity-40";
 type GameHudProps = {
   name: string;
   score: number;
-  lives: number;
+  lives?: number; // sin valor: no se muestran vidas
   level: number;
   paused: boolean;
   disabled?: boolean; // desactiva PAUSA y FIN
@@ -30,12 +30,14 @@ export function GameHud({ name, score, lives, level, paused, disabled, exitHref,
             {score.toLocaleString("es-ES")}
           </div>
         </div>
-        <div className="flex flex-col gap-1">
-          <div className={HUD_LABEL}>Vidas</div>
-          <div className={`${HUD_VALUE} text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]`}>
-            {"♥ ".repeat(lives).trim() || "—"}
+        {lives !== undefined && (
+          <div className="flex flex-col gap-1">
+            <div className={HUD_LABEL}>Vidas</div>
+            <div className={`${HUD_VALUE} text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]`}>
+              {"♥ ".repeat(lives).trim() || "—"}
+            </div>
           </div>
-        </div>
+        )}
         <div className="flex flex-col gap-1">
           <div className={HUD_LABEL}>Nivel</div>
           <div className={`${HUD_VALUE} text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.5)]`}>
