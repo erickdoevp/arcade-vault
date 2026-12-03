@@ -8,23 +8,110 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arcade Vault is an online platform for playing games and competing for the highest score. It is at the scaffold stage (fresh `create-next-app`): `app/page.tsx` and `app/layout.tsx` still hold template content and metadata.
+Arcade Vault is an online platform for playing games and competing for the highest score. It has real accounts, a game catalog and leaderboards in Supabase, and a contact form that sends email with Resend.
 
-Work follows **Spec Driven Design** via the `/spec` and `/spec-impl` skills from https://github.com/Klerith/fernando-skills (install with `npx skills@latest add Klerith/fernando-skills`). For new features, write or update a spec first, then implement against it.
+The interface, code comments, specs and commit messages are in Spanish. Code names (files, functions, routes) are in English, except game ids and engines (`caida`, `createCaida`).
+
+## Workflow
+
+Work follows **Spec Driven Design**. For new features, write or update a spec first, then implement it.
+
+1. Write the spec in `specs/NN-slug.md`, with state `Borrador`.
+2. The user reviews it and changes the state to `Aprobado`. Never approve it yourself.
+3. The user runs `/spec-impl NN-slug`. It creates the branch `spec-NN-slug` (`specs/.spec-config.yml`).
+4. The branch reaches `main` through a pull request.
+
+Read the specs for past decisions. When a spec and the code disagree, trust the code.
+
+### Project skills
+
+They live in `.agents/skills/`; `.claude/skills/` only has links to them. `skills-lock.json` tracks the three installed from GitHub.
+
+| Skill              | Use it for                                                                                                  |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `/spec`            | Writing the spec of a feature. Only the user can start it.                                                  |
+| `/spec-impl`       | Implementing an approved spec. Only the user can start it.                                                  |
+| `/nuevo-juego`     | Writing the spec of a playable game, or making a simulated one real. Made for this project; writes no code. |
+| `/frontend-design` | Any interface design.                                                                                       |
 
 ## Commands
 
 - `npm run dev` — dev server (Turbopack) at http://localhost:3000
-- `npm run build` — production build (also the main type-check, since `tsconfig` uses `noEmit`)
+- `npm run build` — production build and main type-check. **Needs Supabase:** it reads the catalog and fails without it
 - `npm run start` — serve the production build
-- `npm run lint` — ESLint 9 flat config (`eslint-config-next` core-web-vitals + typescript)
+- `npm run lint` — ESLint 9 flat config
+- `npm run format` / `npm run format:check` — Prettier on the whole repo. Don't run `format` unasked: many files use another style
 
-No test framework is configured yet.
+No test framework is configured. Check changes in the browser with Playwright and save screenshots in `.playwright-screenshots/`.
 
 ## Stack and non-default configuration
 
-- **Next.js 16.4 / React 19.3, App Router only** (`app/`). Per AGENTS.md, APIs differ from older Next.js — check `node_modules/next/dist/docs/` (`01-app/`, `03-architecture/`) before writing framework code.
-- `next.config.ts` enables `cacheComponents` and `partialPrefetching` (plus `experimental.agentFeedback`). With Cache Components, data fetching/caching is opt-in via `"use cache"` and dynamic content must sit inside `<Suspense>` — read the docs on this before adding data-fetching routes.
-- **Tailwind CSS v4** is wired through a Turbopack loader rule (`@tailwindcss/turbopack` on `*.css` in `next.config.ts`), not PostCSS — there is no `postcss.config` or `tailwind.config`. Theme tokens live in `app/globals.css` under `@theme inline`, with light/dark via CSS variables.
-- Route props use the global generated types (e.g. `LayoutProps<"/">`, `PageProps<...>`) rather than hand-written prop interfaces.
+- **Next.js 16.4 / React 19.3, App Router only.** Per AGENTS.md, check `node_modules/next/dist/docs/` before writing framework code.
+- `next.config.ts` enables `cacheComponents` and `partialPrefetching`. Caching is opt-in with `"use cache"`, and dynamic content must sit inside `<Suspense>`.
+- **`proxy.ts`** (not `middleware.ts`) renews the Supabase session on each visit.
+- **Tailwind CSS v4** runs through a Turbopack loader in `next.config.ts`. There is no `postcss.config` or `tailwind.config`. Theme tokens and game covers (`cover-*`) live in `app/globals.css`. Dark theme only.
+- Route props use generated global types (`LayoutProps<"/">`, `PageProps<"/games/[id]">`).
 - Import alias: `@/*` maps to the repo root.
+- **Edit hook:** `.claude/hooks/format-and-lint.sh` runs after `Edit`/`Write`. It formats the **whole** file, and removes blank lines from JS/TS, CSS, JSON, YAML, HTML and shell files. Check `git diff --stat` afterwards; if it changed more than you meant to, keep only your changes without discarding the user's work.
+- `references/` holds original prototypes and games. Read them, never edit them.
+
+## Routes
+
+| Route              | Content                                                          |
+| ------------------ | ---------------------------------------------------------------- |
+| `/`                | Landing page                                                     |
+| `/games`           | Game library                                                     | (see references/implemented-games.md when you need to check wich games are implemented and how to implement new ones.) |
+| `/games/[id]`      | Game details and leaderboard                                     |
+| `/games/[id]/play` | The game                                                         |
+| `/hall-of-fame`    | Rankings by game                                                 |
+| `/login`           | Sign in and sign up                                              |
+| `/auth/confirm`    | Receives the confirmation email link                             |
+| `/about`           | About and contact form (Server Action in `app/about/actions.ts`) |
+
+## Supabase
+
+Pick the client by where the code runs. All of them return `null` if the variables are missing:
+
+| File in `lib/supabase/` | Use                                                                       |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `client.ts`             | Browser                                                                   |
+| `server.ts`             | Server, with the user's session                                           |
+| `public.ts`             | Public data with no session; the only one that works inside `"use cache"` |
+
+- **Auth:** email and password, with email confirmation. Read the user with `useUser()` (`components/user-provider.tsx`); rules and messages are in `lib/auth.ts`.
+- **Catalog:** `lib/catalog.ts` (server only). `getGames()` is cached, so changes in `games` can take about an hour to show. On pages, wrap reads in `attempt()` and show `<LoadError />` on failure.
+- **Scores:** `lib/scores.ts` and `components/use-leaderboard.ts`, from the browser and uncached.
+- **Tables:** `profiles`, `games`, `scores`, all with row-level security (RLS). **Views:** `leaderboard`, `game_stats`.
+- The `check_score` trigger only accepts scores for games with `scores_enabled`, up to `max_score`, with 10 seconds between one player's submissions. It does not prove that a game was really played.
+- **There is one remote database, so migrations affect the published site.** Ask before applying one. Save the same SQL in `supabase/migrations/{version}_{name}.sql`, using the real version.
+- After a schema change, regenerate `lib/supabase/database.types.ts`.
+
+## Games
+
+Nine games are in the catalog. Four are real and save scores:
+
+| Game          | Engine                 | Player                                |
+| ------------- | ---------------------- | ------------------------------------- |
+| ASTEROIDES    | `lib/asteroids.ts`     | `components/asteroids-player.tsx`     |
+| BLOQUE BUSTER | `lib/bloque-buster.ts` | `components/bloque-buster-player.tsx` |
+| CAÍDA         | `lib/caida.ts`         | `components/caida-player.tsx`         |
+| SERPENTINA    | `lib/serpentina.ts`    | `components/serpentina-player.tsx`    |
+
+The other five (GLOTÓN, INVASORES, ROCAS, RANARIA, DUELO PIXEL) use `GamePlayer`, a simulation whose points rise on their own. Never enable scores for a game while it is simulated.
+
+How a real game fits together:
+
+- **Engine** (`lib/`): rules, keyboard, loop and canvas drawing, without React. It follows the types in `lib/game-engine.ts`.
+- **Player** (`components/`): a small client component that passes its engine and controls to `CanvasGamePlayer`.
+- **`CanvasGamePlayer`**: shared start screen, HUD, pause and end window. `GameOverModal` saves the score; engines never do.
+- **`app/games/[id]/play/page.tsx`**: picks the player by game id. Add new games here.
+
+Start new games with `/nuevo-juego`. Its guides, `motor.md` and `plataforma.md`, are in `.agents/skills/nuevo-juego/references/`. Enable the ranking in the **last** migration, once the engine works.
+
+## Environment variables
+
+They go in `.env.local`. See `README.md` for details and Supabase dashboard settings.
+
+- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — required. Never use a secret Supabase key.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL` — needed by the contact form. Server only: never add `NEXT_PUBLIC_`.
+- `CONTACT_FROM_EMAIL` — optional sender.

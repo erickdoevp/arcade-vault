@@ -1,6 +1,6 @@
 # SPEC 09 — SERPENTINA jugable y con ranking
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-03
 > **Objetivo:** Convertir SERPENTINA en un juego real de serpiente, con frutas de neón propias y un ranking de verdad.
@@ -211,64 +211,64 @@ Para probar la victoria y los casos raros se puede ejecutar el motor con un esta
 
 **Juego**
 
-- [ ] El tablero tiene 25 × 18 casillas de 32 y sus cuatro bordes se ven.
-- [ ] Empieza con 0 puntos, nivel 1 y una serpiente de 3 con la cabeza en (8, 9), hacia la derecha.
-- [ ] Va a 6 casillas por segundo en el nivel 1, 6,5 en el 2 y 15 desde el 19.
-- [ ] El nivel sube cada 5 frutas normales y las carambolas no lo cambian.
-- [ ] Siempre hay una fruta normal durante la partida, y nunca sale sobre la serpiente ni sobre la carambola.
-- [ ] Una fruta normal suma 10 puntos y alarga la serpiente 1 casilla, una sola vez.
-- [ ] Salen los cuatro tipos de fruta y todos valen lo mismo.
-- [ ] La carambola sale tras cada quinta fruta normal, en una casilla libre.
-- [ ] La carambola suma 50 puntos y no alarga la serpiente.
-- [ ] La carambola desaparece a los 5 segundos de juego.
-- [ ] Si la carambola caduca justo en un paso, la serpiente aún puede comerla.
-- [ ] Si sale otra carambola, sustituye a la anterior y vuelve a 5 segundos.
-- [ ] Tocar cualquiera de las cuatro paredes abre `FIN DEL JUEGO`.
-- [ ] Entrar en el cuerpo abre `FIN DEL JUEGO`.
-- [ ] Entrar en la casilla que la cola deja libre en ese paso no mata.
-- [ ] Si la única casilla libre tiene una carambola, la fruta normal ocupa su lugar.
-- [ ] Al ocupar las 450 casillas se abre `¡VICTORIA!`, sin puntos extra.
-- [ ] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
-- [ ] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa.
-- [ ] Las flechas y `WASD` hacen lo mismo y no se repiten al mantenerlas.
-- [ ] Yendo a la derecha, pulsar izquierda no hace nada.
-- [ ] Yendo a la derecha, pulsar rápido arriba e izquierda gira en dos pasos seguidos y no mata por sí solo.
-- [ ] Un tercer giro con la cola llena se ignora.
-- [ ] Con la partida en marcha, `Espacio` no hace nada.
-- [ ] La barra no muestra vidas.
-- [ ] Las cuatro frutas se distinguen a 375 px y cada elemento usa su color de la tabla.
-- [ ] La carambola es una estrella, su anillo se acorta y parpadea en los 2 últimos segundos.
-- [ ] La cabeza se vuelve magenta al chocar, pero no al pulsar `FIN`.
-- [ ] Nada se mueve hasta pulsar `Espacio`, y ese toque no hace otra acción.
-- [ ] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo, tampoco el de la carambola.
-- [ ] Cambiar de pestaña o ventana pausa y no reanuda solo.
-- [ ] Pausar con una tecla pulsada no la deja activada y vacía los giros guardados.
-- [ ] Tras `REANUDAR`, las teclas controlan el juego y `Espacio` no pulsa el botón.
-- [ ] `JUGAR DE NUEVO` reinicia todos los valores.
-- [ ] Entrar y salir cinco veces no acelera el juego ni repite acciones.
-- [ ] El juego va igual de rápido a 60 y 120 Hz.
-- [ ] No hay atajos que permitan conseguir puntos sin jugar.
-- [ ] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] El tablero tiene 25 × 18 casillas de 32 y sus cuatro bordes se ven.
+- [x] Empieza con 0 puntos, nivel 1 y una serpiente de 3 con la cabeza en (8, 9), hacia la derecha.
+- [x] Va a 6 casillas por segundo en el nivel 1, 6,5 en el 2 y 15 desde el 19.
+- [x] El nivel sube cada 5 frutas normales y las carambolas no lo cambian.
+- [x] Siempre hay una fruta normal durante la partida, y nunca sale sobre la serpiente ni sobre la carambola.
+- [x] Una fruta normal suma 10 puntos y alarga la serpiente 1 casilla, una sola vez.
+- [x] Salen los cuatro tipos de fruta y todos valen lo mismo.
+- [x] La carambola sale tras cada quinta fruta normal, en una casilla libre.
+- [x] La carambola suma 50 puntos y no alarga la serpiente.
+- [x] La carambola desaparece a los 5 segundos de juego.
+- [x] Si la carambola caduca justo en un paso, la serpiente aún puede comerla.
+- [x] Si sale otra carambola, sustituye a la anterior y vuelve a 5 segundos.
+- [x] Tocar cualquiera de las cuatro paredes abre `FIN DEL JUEGO`.
+- [x] Entrar en el cuerpo abre `FIN DEL JUEGO`.
+- [x] Entrar en la casilla que la cola deja libre en ese paso no mata.
+- [x] Si la única casilla libre tiene una carambola, la fruta normal ocupa su lugar.
+- [x] Al ocupar las 450 casillas se abre `¡VICTORIA!`, sin puntos extra.
+- [x] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
+- [x] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa.
+- [x] Las flechas y `WASD` hacen lo mismo y no se repiten al mantenerlas.
+- [x] Yendo a la derecha, pulsar izquierda no hace nada.
+- [x] Yendo a la derecha, pulsar rápido arriba e izquierda gira en dos pasos seguidos y no mata por sí solo.
+- [x] Un tercer giro con la cola llena se ignora.
+- [x] Con la partida en marcha, `Espacio` no hace nada.
+- [x] La barra no muestra vidas.
+- [x] Las cuatro frutas se distinguen a 375 px y cada elemento usa su color de la tabla.
+- [x] La carambola es una estrella, su anillo se acorta y parpadea en los 2 últimos segundos.
+- [x] La cabeza se vuelve magenta al chocar, pero no al pulsar `FIN`.
+- [x] Nada se mueve hasta pulsar `Espacio`, y ese toque no hace otra acción.
+- [x] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo, tampoco el de la carambola.
+- [x] Cambiar de pestaña o ventana pausa y no reanuda solo.
+- [x] Pausar con una tecla pulsada no la deja activada y vacía los giros guardados.
+- [x] Tras `REANUDAR`, las teclas controlan el juego y `Espacio` no pulsa el botón.
+- [x] `JUGAR DE NUEVO` reinicia todos los valores.
+- [x] Entrar y salir cinco veces no acelera el juego ni repite acciones.
+- [x] El juego va igual de rápido a 60 y 120 Hz.
+- [x] No hay atajos que permitan conseguir puntos sin jugar.
+- [x] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
 
 **Catálogo y ranking**
 
-- [ ] SERPENTINA sigue en el puesto 4, en la portada y en el filtro `ARCADE`; su ficha dice `TECLADO` y muestra el texto nuevo.
-- [ ] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
-- [ ] Con sesión, guardar crea una sola marca con los puntos de la barra.
-- [ ] Un invitado no puede guardar y ve el enlace para entrar.
-- [ ] Con 0 puntos no se puede guardar.
-- [ ] Se aceptan 8920 puntos y se rechazan 8921.
-- [ ] La marca aparece en la ficha, el Salón y la biblioteca.
-- [ ] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
+- [x] SERPENTINA sigue en el puesto 4, en la portada y en el filtro `ARCADE`; su ficha dice `TECLADO` y muestra el texto nuevo.
+- [x] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
+- [x] Con sesión, guardar crea una sola marca con los puntos de la barra.
+- [x] Un invitado no puede guardar y ve el enlace para entrar.
+- [x] Con 0 puntos no se puede guardar.
+- [x] Se aceptan 8920 puntos y se rechazan 8921.
+- [x] La marca aparece en la ficha, el Salón y la biblioteca.
+- [x] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
 
 **General**
 
-- [ ] ASTEROIDES, BLOQUE BUSTER, CAÍDA y GLOTÓN (simulado) funcionan igual que antes.
-- [ ] El proyecto no contiene copias de `fruits.png` fuera de `references/`, y la partida no pide imágenes a la red.
-- [ ] A 375 px no hay scroll horizontal.
-- [ ] Las teclas del juego no mueven la página.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] ASTEROIDES, BLOQUE BUSTER, CAÍDA y GLOTÓN (simulado) funcionan igual que antes.
+- [x] El proyecto no contiene copias de `fruits.png` fuera de `references/`, y la partida no pide imágenes a la red.
+- [x] A 375 px no hay scroll horizontal.
+- [x] Las teclas del juego no mueven la página.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ---
 
