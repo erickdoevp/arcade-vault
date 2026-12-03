@@ -13,6 +13,8 @@ const BOARD_X = 260;
 const BOARD_Y = 20;
 const BOARD_W = COLS * CELL;
 const BOARD_H = ROWS * CELL;
+const LEFT_X = BOARD_X / 2; // centro de cada lateral
+const RIGHT_X = W - LEFT_X;
 
 // Tiempos en milisegundos de juego
 const SIDE_DELAY = 170;
@@ -67,6 +69,8 @@ type Theme = {
 
 const GLOW = 10; // radio del brillo, en unidades del mundo
 const MAX_DPR = 2;
+const GHOST_ALPHA = 0.2;
+const TUBE_ALPHA = 0.4; // interior de las piezas
 
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
@@ -342,20 +346,28 @@ export function createCaida(
   }
 
   // Dibuja juntas las celdas de cada color: una sola sombra por color.
-  function drawCells(cells: Shape, x: number, y: number, glow: boolean) {
+  // Las piezas son tubos de neón: borde intenso e interior suave. La sombra es plana.
+  function drawCells(cells: Shape, x: number, y: number, ghost = false) {
     for (let type = 1; type < theme.pieces.length; type++) {
+      if (!cells.some((row) => row.includes(type))) continue;
+      const color = theme.pieces[type];
       ctx.beginPath();
       cells.forEach((row, r) =>
         row.forEach((cell, c) => {
-          if (cell === type) ctx.rect(x + c * CELL + 1, y + r * CELL + 1, CELL - 2, CELL - 2);
+          if (cell === type) ctx.rect(x + c * CELL + 2.5, y + r * CELL + 2.5, CELL - 5, CELL - 5);
         }),
       );
-      ctx.fillStyle = theme.pieces[type];
-      if (glow) setGlow(ctx, theme.pieces[type]);
-      else ctx.shadowBlur = 0;
+      ctx.fillStyle = color;
+      ctx.globalAlpha = ghost ? GHOST_ALPHA : TUBE_ALPHA;
       ctx.fill();
+      ctx.globalAlpha = 1;
+      if (ghost) continue;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      setGlow(ctx, color);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
     }
-    ctx.shadowBlur = 0;
   }
 
   function drawBoard() {
@@ -391,7 +403,7 @@ export function createCaida(
     // Solo las filas con celdas, para centrar la pieza bajo su título.
     const rows = piece.shape.filter((row) => row.some(Boolean));
     const width = rows[0].length * CELL;
-    drawCells(rows, 670 - width / 2, 76, true);
+    drawCells(rows, RIGHT_X - width / 2, 96);
   }
 
   function draw() {
@@ -404,19 +416,19 @@ export function createCaida(
     drawBoard();
     if (phase === "ready") return;
 
-    drawText("LÍNEAS", 130, 54, 14, theme.label);
-    drawText(String(lines), 130, 98, 24, theme.value);
-    drawText("SIGUIENTE", 670, 54, 14, theme.label);
+    // Los rótulos crecen en pantallas pequeñas, sin salirse de su lateral.
+    const size = Math.min(24, Math.max(14, (9 * W) / canvas.clientWidth));
+    drawText("LÍNEAS", LEFT_X, 64, size, theme.label);
+    drawText(String(lines), LEFT_X, 120, size * 1.7, theme.value);
+    drawText("SIGUIENTE", RIGHT_X, 64, size, theme.label);
     if (phase === "paused") return; // en pausa no se ve ninguna pieza
 
     if (next) drawNext(next);
-    drawCells(board, BOARD_X, BOARD_Y, true);
+    drawCells(board, BOARD_X, BOARD_Y);
     if (!current) return;
     const x = BOARD_X + current.x * CELL;
-    ctx.globalAlpha = 0.2;
-    drawCells(current.shape, x, BOARD_Y + landingRow(current) * CELL, false);
-    ctx.globalAlpha = 1;
-    drawCells(current.shape, x, BOARD_Y + current.y * CELL, true);
+    drawCells(current.shape, x, BOARD_Y + landingRow(current) * CELL, true);
+    drawCells(current.shape, x, BOARD_Y + current.y * CELL);
   }
 
   // ── Bucle ──
