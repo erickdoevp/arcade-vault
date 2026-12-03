@@ -1,22 +1,7 @@
 // Motor de ASTEROIDES. Adaptado de references/started-games/02-asteroids/game.js.
 // No usa React: avisa de los cambios de puntos, vidas, nivel o estado con `onHud`.
 
-export type AsteroidsPhase = "ready" | "running" | "paused" | "over";
-
-export type AsteroidsHud = {
-  score: number;
-  lives: number;
-  level: number;
-  phase: AsteroidsPhase;
-};
-
-export type AsteroidsEngine = {
-  start(): void; // partida nueva, desde "ready" u "over"
-  pause(): void; // solo desde "running"
-  resume(): void; // solo desde "paused"
-  end(): void; // pasa a "over" desde "running" o "paused"
-  destroy(): void; // para el bucle y quita los eventos
-};
+import type { GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
 
 const W = 800;
 const H = 600;
@@ -360,14 +345,14 @@ class Particle {
 
 export function createAsteroids(
   canvas: HTMLCanvasElement,
-  onHud: (hud: AsteroidsHud) => void, // se llama al crear y solo cuando algo cambia
-): AsteroidsEngine {
+  onHud: (hud: GameHudState) => void, // se llama al crear y solo cuando algo cambia
+): GameEngine {
   const context = canvas.getContext("2d");
   if (!context) throw new Error("El navegador no permite dibujar en canvas 2D");
   const ctx: Ctx = context;
   const theme = readTheme(canvas);
 
-  let phase: AsteroidsPhase = "ready";
+  let phase: GamePhase = "ready";
   let ship = new Ship();
   let bullets: Bullet[] = [];
   let asteroids: Asteroid[] = [];
@@ -381,7 +366,7 @@ export function createAsteroids(
   let killsSinceSpawn = 0;
 
   // ── Aviso a React ──
-  let lastHud: AsteroidsHud | null = null;
+  let lastHud: GameHudState | null = null;
 
   function emitHud() {
     if (
