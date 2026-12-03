@@ -7,6 +7,7 @@ export type GameHudState = {
   lives?: number; // sin valor: el juego no tiene vidas
   level: number;
   phase: GamePhase;
+  won?: boolean; // true: la partida terminó en victoria
 };
 
 export type GameEngine = {

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AsteroidsPlayer } from "@/components/asteroids-player";
+import { BloqueBusterPlayer } from "@/components/bloque-buster-player";
 import { CaidaPlayer } from "@/components/caida-player";
 import { GamePlayer } from "@/components/game-player";
 import { LoadError } from "@/components/load-error";
@@ -28,5 +29,6 @@ async function GamePlay({ params }: { params: PageProps<"/games/[id]/play">["par
 
   if (game.id === "asteroides") return <AsteroidsPlayer game={game} />;
   if (game.id === "caida") return <CaidaPlayer game={game} />;
+  if (game.id === "bloque-buster") return <BloqueBusterPlayer game={game} />;
   return <GamePlayer game={game} />;
 }
