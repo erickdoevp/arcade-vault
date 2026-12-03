@@ -1,6 +1,6 @@
 # SPEC 07 — CAÍDA jugable y con ranking
 
-> **Estado:** Aprobado
+> **Estado:** Implementada
 > **Depende de:** SPEC 05, SPEC 06
 > **Fecha:** 2026-12-03
 > **Objetivo:** Convertir CAÍDA en un juego real, con las reglas de `references/started-games/03-tetris/` y un ranking de verdad.
@@ -205,55 +205,55 @@ Antes de empezar, leer `.agents/skills/nuevo-juego/references/motor.md` y `.agen
 
 **Juego**
 
-- [ ] El tablero tiene 10 × 20 celdas y empieza vacío, con 0 puntos, 0 líneas y nivel 1.
-- [ ] Solo salen las 7 piezas, con el azar repartido por igual; la tuerca no existe.
-- [ ] La pieza sale en la fila y columna de las reglas, y es la que mostraba `SIGUIENTE`.
-- [ ] `↑` y `X` giran a la derecha y prueban -1, +1, -2 y +2 columnas.
-- [ ] En el nivel 1 baja 1 fila por segundo; en el 2, cada 910 ms; desde el 11, cada 100 ms.
-- [ ] Una pieza apoyada se fija en la siguiente bajada, aunque se mueva o gire.
-- [ ] `↓` suma 1 por fila; si no puede bajar, fija la pieza y suma 0.
-- [ ] `Espacio` suma 2 por fila bajada y fija la pieza al momento.
-- [ ] En el nivel 1, limpiar 1, 2, 3 y 4 líneas suma 100, 300, 500 y 800.
-- [ ] En el nivel 2, limpiar 4 líneas suma 1600.
-- [ ] Al llegar a 10 líneas sube al nivel 2; esa jugada puntúa con nivel 1.
-- [ ] La sombra marca dónde cae la pieza.
-- [ ] Mantener `←` o `→` espera 170 ms y repite cada 50 ms; `↓` repite cada 50 ms.
-- [ ] Con `←` y `→` pulsadas manda la última; al soltarla, la otra espera 170 ms.
-- [ ] Mantener `↑`, `X` o `Espacio` actúa una sola vez.
-- [ ] Si la pieza nueva no cabe, se abre la ventana de fin con los puntos de la barra.
-- [ ] `FIN` abre la misma ventana durante la partida y la pausa.
-- [ ] La barra muestra puntos y nivel, pero no vidas.
-- [ ] Cada pieza y elemento del canvas usa su color de la tabla.
-- [ ] Nada se mueve hasta pulsar `Espacio`, y ese toque no suelta ninguna pieza.
-- [ ] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo.
-- [ ] En pausa no se ve ninguna pieza; al continuar, todo sigue en su sitio.
-- [ ] Cambiar de pestaña o ventana pausa y no reanuda solo.
-- [ ] Pausar con una tecla pulsada no la deja activada.
-- [ ] Tras `REANUDAR`, `Espacio` controla el juego y no el botón.
-- [ ] `JUGAR DE NUEVO` reinicia todos los valores.
-- [ ] Entrar y salir cinco veces no acelera el juego ni repite acciones.
-- [ ] El juego va igual de rápido a 60 y 120 Hz.
-- [ ] No hay atajos que permitan conseguir puntos sin jugar.
-- [ ] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] El tablero tiene 10 × 20 celdas y empieza vacío, con 0 puntos, 0 líneas y nivel 1.
+- [x] Solo salen las 7 piezas, con el azar repartido por igual; la tuerca no existe.
+- [x] La pieza sale en la fila y columna de las reglas, y es la que mostraba `SIGUIENTE`.
+- [x] `↑` y `X` giran a la derecha y prueban -1, +1, -2 y +2 columnas.
+- [x] En el nivel 1 baja 1 fila por segundo; en el 2, cada 910 ms; desde el 11, cada 100 ms.
+- [x] Una pieza apoyada se fija en la siguiente bajada, aunque se mueva o gire.
+- [x] `↓` suma 1 por fila; si no puede bajar, fija la pieza y suma 0.
+- [x] `Espacio` suma 2 por fila bajada y fija la pieza al momento.
+- [x] En el nivel 1, limpiar 1, 2, 3 y 4 líneas suma 100, 300, 500 y 800.
+- [x] En el nivel 2, limpiar 4 líneas suma 1600.
+- [x] Al llegar a 10 líneas sube al nivel 2; esa jugada puntúa con nivel 1.
+- [x] La sombra marca dónde cae la pieza.
+- [x] Mantener `←` o `→` espera 170 ms y repite cada 50 ms; `↓` repite cada 50 ms.
+- [x] Con `←` y `→` pulsadas manda la última; al soltarla, la otra espera 170 ms.
+- [x] Mantener `↑`, `X` o `Espacio` actúa una sola vez.
+- [x] Si la pieza nueva no cabe, se abre la ventana de fin con los puntos de la barra.
+- [x] `FIN` abre la misma ventana durante la partida y la pausa.
+- [x] La barra muestra puntos y nivel, pero no vidas.
+- [x] Cada pieza y elemento del canvas usa su color de la tabla.
+- [x] Nada se mueve hasta pulsar `Espacio`, y ese toque no suelta ninguna pieza.
+- [x] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo.
+- [x] En pausa no se ve ninguna pieza; al continuar, todo sigue en su sitio.
+- [x] Cambiar de pestaña o ventana pausa y no reanuda solo.
+- [x] Pausar con una tecla pulsada no la deja activada.
+- [x] Tras `REANUDAR`, `Espacio` controla el juego y no el botón.
+- [x] `JUGAR DE NUEVO` reinicia todos los valores.
+- [x] Entrar y salir cinco veces no acelera el juego ni repite acciones.
+- [x] El juego va igual de rápido a 60 y 120 Hz.
+- [x] No hay atajos que permitan conseguir puntos sin jugar.
+- [x] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
 
 **Catálogo y ranking**
 
-- [ ] CAÍDA sigue en el puesto 3, en la portada y en el filtro `PUZZLE`; su ficha dice `TECLADO`.
-- [ ] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
-- [ ] Con sesión, guardar crea una sola marca con los puntos de la barra.
-- [ ] Un invitado no puede guardar y ve el enlace para entrar.
-- [ ] Con 0 puntos no se puede guardar.
-- [ ] Se aceptan 3.000.000 puntos y se rechazan 3.000.001.
-- [ ] La marca aparece en la ficha, el Salón y la biblioteca.
-- [ ] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
+- [x] CAÍDA sigue en el puesto 3, en la portada y en el filtro `PUZZLE`; su ficha dice `TECLADO`.
+- [x] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
+- [x] Con sesión, guardar crea una sola marca con los puntos de la barra.
+- [x] Un invitado no puede guardar y ve el enlace para entrar.
+- [x] Con 0 puntos no se puede guardar.
+- [x] Se aceptan 3.000.000 puntos y se rechazan 3.000.001.
+- [x] La marca aparece en la ficha, el Salón y la biblioteca.
+- [x] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
 
 **General**
 
-- [ ] ASTEROIDES y SERPENTINA funcionan igual que antes.
-- [ ] A 375 px no hay scroll horizontal.
-- [ ] Las teclas del juego no mueven la página.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] ASTEROIDES y SERPENTINA funcionan igual que antes.
+- [x] A 375 px no hay scroll horizontal.
+- [x] Las teclas del juego no mueven la página.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ---
 
