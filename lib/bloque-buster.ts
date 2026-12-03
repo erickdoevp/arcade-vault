@@ -94,6 +94,9 @@ type Theme = { blocks: Record<BlockColor, string>; paddle: string; ink: string; 
 const GLOW = 10; // radio del brillo, en unidades del mundo
 const MAX_DPR = 2;
 const BLOCK_MARGIN = 2;
+const TUBE_LINE = 3;
+const READY_ALPHA = 0.5; // bloques detrás de la pantalla de inicio
+const TUBE_ALPHA = 0.4; // interior de los bloques
 
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
@@ -365,31 +368,44 @@ export function createBloqueBuster(
     draw(); // cambiar el tamaño borra el canvas
   }
 
+  // Los bloques son tubos de neón: borde intenso e interior suave.
+  function drawTubes(color: string) {
+    ctx.fillStyle = color;
+    const alpha = ctx.globalAlpha;
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = alpha * TUBE_ALPHA;
+    ctx.fill();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = TUBE_LINE;
+    setGlow(ctx, color);
+    ctx.stroke();
+  }
+
+  function addBlock({ x, y }: Block, scale = 1) {
+    const w = (BLOCK_W - BLOCK_MARGIN * 2) * scale - TUBE_LINE;
+    const h = (BLOCK_H - BLOCK_MARGIN * 2) * scale - TUBE_LINE;
+    ctx.roundRect(x + (BLOCK_W - w) / 2, y + (BLOCK_H - h) / 2, w, h, 2);
+  }
+
   // Dibuja juntos los bloques de cada color: una sola sombra por color.
   function drawBlocks() {
     for (const name of Object.keys(theme.blocks) as BlockColor[]) {
       const same = blocks.filter((b) => b.color === name);
       if (same.length === 0) continue;
       ctx.beginPath();
-      for (const { x, y } of same) {
-        ctx.rect(x + BLOCK_MARGIN, y + BLOCK_MARGIN, BLOCK_W - BLOCK_MARGIN * 2, BLOCK_H - BLOCK_MARGIN * 2);
-      }
-      ctx.fillStyle = theme.blocks[name];
-      setGlow(ctx, theme.blocks[name]);
-      ctx.fill();
+      for (const block of same) addBlock(block);
+      drawTubes(theme.blocks[name]);
     }
   }
 
   function drawBreaks() {
-    for (const { x, y, color, time } of breaks) {
-      const progress = Math.min(1, time / BREAK_TIME);
-      const scale = 1 + (BREAK_SCALE - 1) * progress;
-      const w = (BLOCK_W - BLOCK_MARGIN * 2) * scale;
-      const h = (BLOCK_H - BLOCK_MARGIN * 2) * scale;
+    for (const block of breaks) {
+      const progress = Math.min(1, block.time / BREAK_TIME);
       ctx.globalAlpha = 1 - progress;
-      ctx.fillStyle = theme.blocks[color];
-      setGlow(ctx, theme.blocks[color]);
-      ctx.fillRect(x + (BLOCK_W - w) / 2, y + (BLOCK_H - h) / 2, w, h);
+      ctx.beginPath();
+      addBlock(block, 1 + (BREAK_SCALE - 1) * progress);
+      drawTubes(theme.blocks[block.color]);
     }
     ctx.globalAlpha = 1;
   }
@@ -401,12 +417,16 @@ export function createBloqueBuster(
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, W, H);
 
+    ctx.globalAlpha = phase === "ready" ? READY_ALPHA : 1; // así se lee el título
     drawBlocks();
+    ctx.globalAlpha = 1;
     drawBreaks();
 
     ctx.fillStyle = theme.paddle;
     setGlow(ctx, theme.paddle);
-    ctx.fillRect(paddleX, PADDLE_Y, PADDLE_W, PADDLE_H);
+    ctx.beginPath();
+    ctx.roundRect(paddleX, PADDLE_Y, PADDLE_W, PADDLE_H, PADDLE_H / 2);
+    ctx.fill();
 
     ctx.fillStyle = theme.ink;
     setGlow(ctx, theme.ink);
