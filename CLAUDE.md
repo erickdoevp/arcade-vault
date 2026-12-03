@@ -41,8 +41,11 @@ They live in `.claude/agents/`.
 | Agent          | Use it for                                                                                                                                           |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `game-planner` | Deciding which game to add or make real, and recording what the user accepts or rejects. It goes before `/nuevo-juego`; writes no specs and no code. |
+| `game-jam`     | Turning a theme into one new game spec, without asking questions. Writes only `specs/game-jam/[game-id]/spec.md`, always as `Borrador`; writes no code. |
 
 `game-planner` keeps its suggestions in `references/game-suggestions-todo.md` and its reasons in `.claude/agent-memory/game-planner/`. Both are shared through git. Let the agent update them.
+
+Specs in `specs/game-jam/` are proposals, not accepted games. To accept one, the user moves it to `specs/NN-[game-id]-jugable.md`, puts the number in its title and sets `Aprobado`. `/spec-impl` names the branch after the file, so don't run it on `spec.md`.
 
 ## Commands
 
