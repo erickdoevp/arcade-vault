@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/button";
 import { Leaderboard } from "@/components/leaderboard";
-import { GAMES, getGame, seededScores } from "@/lib/games";
+import { LoadError } from "@/components/load-error";
+import { attempt, getGame, getGameStats, getGames } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return GAMES.map((g) => ({ id: g.id }));
+// Se lee de Supabase al compilar: sin conexión, `next build` falla.
+export async function generateStaticParams() {
+  return (await getGames()).map(({ id }) => ({ id }));
 }
 
 const TAG = "border border-line px-2.5 py-1.5 font-pixel text-[9px] tracking-[0.12em] text-ink-dim";
@@ -31,10 +33,13 @@ function GameDetailSkeleton() {
 
 async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params"] }) {
   const { id } = await params;
-  const game = getGame(id);
+  const result = await attempt(() => getGame(id));
+  if (!result.ok) return <LoadError />;
+  const game = result.data;
   if (!game) notFound();
 
-  const scores = seededScores(id.length * 17 + 3, 10);
+  // Sin await: la ficha se ve ya y estos datos llegan después. Nunca falla.
+  const stats = attempt(getGameStats);
 
   return (
     <div className="fade-in mx-auto my-12 grid max-w-[1320px] grid-cols-[1.4fr_1fr] gap-8 px-8 max-[900px]:grid-cols-1 max-[720px]:my-6 max-[720px]:px-4">
@@ -46,20 +51,26 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
           <div className="flex flex-wrap gap-2">
             <span className={TAG}>{game.cat}</span>
             <span className={TAG}>1 JUGADOR</span>
-            <span className={TAG}>{game.controls ?? "TECLADO / TÁCTIL"}</span>
+            <span className={TAG}>{game.controls}</span>
             <span className={TAG}>RETRO 1985</span>
           </div>
           <h2 className="neon-cyan m-0 font-pixel text-[clamp(20px,3vw,32px)] tracking-[0.06em]">{game.title}</h2>
           <p className="m-0 text-[14px] leading-[1.7] text-ink-dim">{game.long}</p>
           <div className="mt-2 grid grid-cols-3 gap-px border border-line bg-line">
             <div className="bg-bg-2 p-3.5">
-              <div className={STAT_LABEL}>Partidas</div>
-              <div className={`${STAT_VALUE} text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.5)]`}>{game.plays}</div>
+              <div className={STAT_LABEL}>Marcas</div>
+              <div className={`${STAT_VALUE} text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.5)]`}>
+                <Suspense fallback="—">
+                  <GameStat stats={stats} id={game.id} stat="total" />
+                </Suspense>
+              </div>
             </div>
             <div className="bg-bg-2 p-3.5">
               <div className={STAT_LABEL}>Mejor global</div>
               <div className={`${STAT_VALUE} text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]`}>
-                {game.best.toLocaleString("es-ES")}
+                <Suspense fallback="—">
+                  <GameStat stats={stats} id={game.id} stat="best" />
+                </Suspense>
               </div>
             </div>
             <div className="bg-bg-2 p-3.5">
@@ -79,8 +90,18 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
       </div>
 
       <aside>
-        <Leaderboard scores={scores} />
+        <Leaderboard game={game} />
       </aside>
     </div>
   );
+}
+
+type StatsResult = ReturnType<typeof attempt<Awaited<ReturnType<typeof getGameStats>>>>;
+
+async function GameStat({ stats, id, stat }: { stats: StatsResult; id: string; stat: "best" | "total" }) {
+  const result = await stats;
+  if (!result.ok) return "—";
+  const value = result.data[id]?.[stat];
+  if (value === undefined) return stat === "total" ? "0" : "—";
+  return value.toLocaleString("es-ES");
 }

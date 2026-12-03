@@ -15,9 +15,7 @@ export function GamePlayer({ game }: { game: Game }) {
   const [lives, setLives] = useState(3);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
-  // null hasta que el jugador escribe otro nombre: así vale el de la sesión aunque tarde en cargar.
-  const [customName, setCustomName] = useState<string | null>(null);
-  const name = customName ?? user?.name ?? (loading ? "" : "INVITADO");
+  const name = user?.name ?? (loading ? "" : "INVITADO");
 
   useEffect(() => {
     if (over || paused) return;
@@ -80,7 +78,7 @@ export function GamePlayer({ game }: { game: Game }) {
       </div>
 
       {over && (
-        <GameOverModal score={run.score} name={name} onNameChange={setCustomName} onRestart={restart} />
+        <GameOverModal game={game} score={run.score} onRestart={restart} />
       )}
     </div>
   );
