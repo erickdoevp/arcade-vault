@@ -9,16 +9,17 @@ import { newScoreId, submitScore } from "@/lib/scores";
 type GameOverModalProps = {
   game: Game;
   score: number;
+  title?: string;
   onRestart: () => void;
 };
 
 // Se monta al terminar la partida, así que cada partida empieza con un id y un estado nuevos.
-export function GameOverModal({ game, score, onRestart }: GameOverModalProps) {
+export function GameOverModal({ game, score, title = "FIN DEL JUEGO", onRestart }: GameOverModalProps) {
   return (
     <div className="fixed inset-0 z-80 flex items-center justify-center bg-black/70 p-5">
       <div className="relative w-[min(480px,96vw)] border border-magenta bg-bg-2 p-8 text-center shadow-[0_0_30px_rgba(255,0,110,0.4),inset_0_0_16px_rgba(255,0,110,0.18)] before:pointer-events-none before:absolute before:inset-1 before:border before:border-dashed before:border-[rgba(255,0,110,0.4)] before:content-['']">
         <h2 className="m-0 mb-[18px] font-pixel text-[22px] tracking-[0.12em] text-magenta [text-shadow:0_0_12px_rgba(255,0,110,0.7)]">
-          FIN DEL JUEGO
+          {title}
         </h2>
         <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">PUNTUACIÓN FINAL</div>
         <div className="mb-1.5 mt-4 font-pixel text-[36px] text-yellow [text-shadow:0_0_16px_rgba(245,255,0,0.6)]">

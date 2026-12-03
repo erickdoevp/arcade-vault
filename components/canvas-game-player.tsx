@@ -112,6 +112,7 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls }: C
         <GameOverModal
           game={game}
           score={hud.score}
+          title={hud.won ? "¡VICTORIA!" : undefined}
           onRestart={() => engineRef.current?.start()}
         />
       )}
