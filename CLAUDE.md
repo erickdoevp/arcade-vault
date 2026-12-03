@@ -34,6 +34,16 @@ They live in `.agents/skills/`; `.claude/skills/` only has links to them. `skill
 | `/nuevo-juego`     | Writing the spec of a playable game, or making a simulated one real. Made for this project; writes no code. |
 | `/frontend-design` | Any interface design.                                                                                       |
 
+### Project agents
+
+They live in `.claude/agents/`.
+
+| Agent          | Use it for                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `game-planner` | Deciding which game to add or make real, and recording what the user accepts or rejects. It goes before `/nuevo-juego`; writes no specs and no code. |
+
+`game-planner` keeps its suggestions in `references/game-suggestions-todo.md` and its reasons in `.claude/agent-memory/game-planner/`. Both are shared through git. Let the agent update them.
+
 ## Commands
 
 - `npm run dev` — dev server (Turbopack) at http://localhost:3000
@@ -53,7 +63,7 @@ No test framework is configured. Check changes in the browser with Playwright an
 - Route props use generated global types (`LayoutProps<"/">`, `PageProps<"/games/[id]">`).
 - Import alias: `@/*` maps to the repo root.
 - **Edit hook:** `.claude/hooks/format-and-lint.sh` runs after `Edit`/`Write`. It formats the **whole** file, and removes blank lines from JS/TS, CSS, JSON, YAML, HTML and shell files. Check `git diff --stat` afterwards; if it changed more than you meant to, keep only your changes without discarding the user's work.
-- `references/` holds original prototypes and games. Read them, never edit them.
+- `references/` holds original prototypes and games. Read them, never edit them. Exception: `game-planner` updates `game-suggestions-todo.md` there.
 
 ## Routes
 
