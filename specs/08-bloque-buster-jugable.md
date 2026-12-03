@@ -1,6 +1,6 @@
 # SPEC 08 — BLOQUE BUSTER jugable y con ranking
 
-> **Estado:** Aprobado
+> **Estado:** Implementada
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07
 > **Fecha:** 2026-12-03
 > **Objetivo:** Convertir BLOQUE BUSTER en un juego real, con los niveles de `references/started-games/04-arkanoid/` y un ranking de verdad.
@@ -234,60 +234,60 @@ Antes de empezar, leer `.agents/skills/nuevo-juego/references/motor.md` y `.agen
 
 **Juego**
 
-- [ ] Empieza con 0 puntos, 3 vidas, nivel 1, 60 bloques y la paleta centrada.
-- [ ] La paleta mide 81 × 14, se mueve a 400 por segundo y no sale de la pantalla.
-- [ ] Con `←` y `→` pulsadas, la paleta no se mueve.
-- [ ] Antes del saque, la pelota sigue a la paleta; `Espacio` la lanza arriba y a la derecha, a 33,7°.
-- [ ] Con la pelota en juego, `Espacio` no hace nada.
-- [ ] La velocidad es 360,56 por segundo en el nivel 1 y se multiplica por 1,1, 1,21, 1,33 y 1,46 en los siguientes.
-- [ ] La pelota rebota en las paredes izquierda, derecha y superior.
-- [ ] En la paleta, el centro la manda recta, el borde izquierdo 60° a la izquierda y el derecho 60° a la derecha.
-- [ ] El golpe de paleta solo ocurre bajando y con el borde inferior entre y = 560 y 582.
-- [ ] Ningún rebote cambia la velocidad.
-- [ ] Un golpe de lado cambia izquierda por derecha; uno de arriba o abajo cambia subida por bajada.
-- [ ] Al tocar dos bloques a la vez se rompe solo el que más se solapa.
-- [ ] La pelota no atraviesa bloques ni la paleta con fotogramas de 50 ms en el nivel 5.
-- [ ] Cada bloque suma 10 puntos una sola vez.
+- [x] Empieza con 0 puntos, 3 vidas, nivel 1, 60 bloques y la paleta centrada.
+- [x] La paleta mide 81 × 14, se mueve a 400 por segundo y no sale de la pantalla.
+- [x] Con `←` y `→` pulsadas, la paleta no se mueve.
+- [x] Antes del saque, la pelota sigue a la paleta; `Espacio` la lanza arriba y a la derecha, a 33,7°.
+- [x] Con la pelota en juego, `Espacio` no hace nada.
+- [x] La velocidad es 360,56 por segundo en el nivel 1 y se multiplica por 1,1, 1,21, 1,33 y 1,46 en los siguientes.
+- [x] La pelota rebota en las paredes izquierda, derecha y superior.
+- [x] En la paleta, el centro la manda recta, el borde izquierdo 60° a la izquierda y el derecho 60° a la derecha.
+- [x] El golpe de paleta solo ocurre bajando y con el borde inferior entre y = 560 y 582.
+- [x] Ningún rebote cambia la velocidad.
+- [x] Un golpe de lado cambia izquierda por derecha; uno de arriba o abajo cambia subida por bajada.
+- [x] Al tocar dos bloques a la vez se rompe solo el que más se solapa.
+- [x] La pelota no atraviesa bloques ni la paleta con fotogramas de 50 ms en el nivel 5.
+- [x] Cada bloque suma 10 puntos una sola vez.
 - [ ] Los 5 niveles tienen 60, 40, 30, 39 y 39 bloques, con los dibujos y colores de las tablas.
-- [ ] Al romper el último bloque sale el siguiente nivel, con saque y sin perder puntos, vidas ni posición.
-- [ ] Al caer la pelota se resta 1 vida y vuelve el saque; los bloques rotos siguen rotos.
-- [ ] Con 0 vidas se abre `FIN DEL JUEGO` sin premio.
-- [ ] Al completar el nivel 5 se abre `¡VICTORIA!` y se suman 500 puntos por vida: 3580 con 3 vidas y 2580 con 1.
-- [ ] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa, sin premio.
-- [ ] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
-- [ ] Cada bloque roto crece y desaparece en 150 ms.
+- [x] Al romper el último bloque sale el siguiente nivel, con saque y sin perder puntos, vidas ni posición.
+- [x] Al caer la pelota se resta 1 vida y vuelve el saque; los bloques rotos siguen rotos.
+- [x] Con 0 vidas se abre `FIN DEL JUEGO` sin premio.
+- [x] Al completar el nivel 5 se abre `¡VICTORIA!` y se suman 500 puntos por vida: 3580 con 3 vidas y 2580 con 1.
+- [x] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa, sin premio.
+- [x] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
+- [x] Cada bloque roto crece y desaparece en 150 ms.
 - [ ] Cada elemento del canvas usa su color de la tabla.
-- [ ] `ESPACIO PARA LANZAR` solo se ve durante el saque.
-- [ ] Nada se mueve hasta pulsar `Espacio`, y ese toque no lanza la pelota.
-- [ ] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo.
-- [ ] Cambiar de pestaña o ventana pausa y no reanuda solo.
-- [ ] Pausar con una tecla pulsada no la deja activada.
-- [ ] Tras `REANUDAR`, `Espacio` controla el juego y no el botón.
-- [ ] `JUGAR DE NUEVO` reinicia todos los valores.
-- [ ] Entrar y salir cinco veces no acelera el juego ni repite acciones.
+- [x] `ESPACIO PARA LANZAR` solo se ve durante el saque.
+- [x] Nada se mueve hasta pulsar `Espacio`, y ese toque no lanza la pelota.
+- [x] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo.
+- [x] Cambiar de pestaña o ventana pausa y no reanuda solo.
+- [x] Pausar con una tecla pulsada no la deja activada.
+- [x] Tras `REANUDAR`, `Espacio` controla el juego y no el botón.
+- [x] `JUGAR DE NUEVO` reinicia todos los valores.
+- [x] Entrar y salir cinco veces no acelera el juego ni repite acciones.
 - [ ] El juego va igual de rápido a 60 y 120 Hz.
-- [ ] No hay selector de nivel ni otros atajos que permitan conseguir puntos sin jugar.
-- [ ] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] No hay selector de nivel ni otros atajos que permitan conseguir puntos sin jugar.
+- [x] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
 
 **Catálogo y ranking**
 
-- [ ] BLOQUE BUSTER sigue en el puesto 2, en la portada y en el filtro `ARCADE`; su ficha dice `TECLADO` y muestra el texto nuevo.
-- [ ] La marca inventada de la portada es 2940.
-- [ ] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
-- [ ] Con sesión, guardar crea una sola marca con los puntos de la barra, tanto al ganar como al perder.
-- [ ] Un invitado no puede guardar y ve el enlace para entrar.
-- [ ] Con 0 puntos no se puede guardar.
-- [ ] Se aceptan 3580 puntos y se rechazan 3581.
-- [ ] La marca aparece en la ficha, el Salón y la biblioteca.
-- [ ] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
+- [x] BLOQUE BUSTER sigue en el puesto 2, en la portada y en el filtro `ARCADE`; su ficha dice `TECLADO` y muestra el texto nuevo.
+- [x] La marca inventada de la portada es 2940.
+- [x] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
+- [x] Con sesión, guardar crea una sola marca con los puntos de la barra, tanto al ganar como al perder.
+- [x] Un invitado no puede guardar y ve el enlace para entrar.
+- [x] Con 0 puntos no se puede guardar.
+- [x] Se aceptan 3580 puntos y se rechazan 3581.
+- [x] La marca aparece en la ficha, el Salón y la biblioteca.
+- [x] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
 
 **General**
 
-- [ ] ASTEROIDES, CAÍDA y SERPENTINA funcionan igual que antes.
-- [ ] A 375 px no hay scroll horizontal.
-- [ ] Las teclas del juego no mueven la página.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] ASTEROIDES, CAÍDA y SERPENTINA funcionan igual que antes.
+- [x] A 375 px no hay scroll horizontal.
+- [x] Las teclas del juego no mueven la página.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ---
 
