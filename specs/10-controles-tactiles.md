@@ -1,6 +1,6 @@
 # SPEC 10 — Controles táctiles en los juegos reales
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05, SPEC 07, SPEC 08, SPEC 09
 > **Fecha:** 2026-12-07
 > **Objetivo:** Poder jugar los cuatro juegos reales en un móvil con pantalla táctil, mediante un mando virtual con botones en pantalla.
@@ -207,48 +207,48 @@ Antes de empezar, leer `.agents/skills/nuevo-juego/references/motor.md` y las gu
 
 **Mando**
 
-- [ ] Con un móvil emulado (táctil, sin ratón) se ve el mando en los cuatro juegos reales.
-- [ ] En escritorio con ratón no se ve el mando y la pantalla de inicio es igual que antes.
-- [ ] Ningún juego muestra `NECESITAS UN TECLADO PARA JUGAR`.
-- [ ] Cada juego muestra exactamente los botones de la tabla «Mapa de botones», con su texto.
-- [ ] Cada botón mide al menos 56 × 56 px a 390 px de ancho.
-- [ ] En táctil, `EMPEZAR` inicia la partida. Tocar el selector de skins no la inicia.
-- [ ] Antes de `EMPEZAR` y durante la pausa, los botones se ven atenuados y no hacen nada.
-- [ ] En pausa se lee `PULSA REANUDAR PARA CONTINUAR`, y `REANUDAR` de la barra continúa la partida.
+- [x] Con un móvil emulado (táctil, sin ratón) se ve el mando en los cuatro juegos reales.
+- [x] En escritorio con ratón no se ve el mando y la pantalla de inicio es igual que antes.
+- [x] Ningún juego muestra `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] Cada juego muestra exactamente los botones de la tabla «Mapa de botones», con su texto.
+- [x] Cada botón mide al menos 56 × 56 px a 390 px de ancho.
+- [x] En táctil, `EMPEZAR` inicia la partida. Tocar el selector de skins no la inicia.
+- [x] Antes de `EMPEZAR` y durante la pausa, los botones se ven atenuados y no hacen nada.
+- [x] En pausa se lee `PULSA REANUDAR PARA CONTINUAR`, y `REANUDAR` de la barra continúa la partida.
 
 **Por juego**
 
-- [ ] ASTEROIDES: mantener `←` o `→` gira mientras se mantiene; `↑` propulsa; `DISPARAR` dispara igual que `Espacio`.
-- [ ] ASTEROIDES: se puede girar, propulsar y disparar a la vez con tres dedos.
-- [ ] BLOQUE BUSTER: mantener `←` o `→` mueve la pala; `LANZAR` lanza la pelota.
-- [ ] CAÍDA: mantener `←` o `→` repite el movimiento con el mismo ritmo que la tecla; mantener `↓` baja; `GIRAR` gira una vez por toque; `SOLTAR` suelta la pieza.
-- [ ] SERPENTINA: cada flecha gira una vez por toque, con la misma cola de 2 giros que el teclado.
+- [x] ASTEROIDES: mantener `←` o `→` gira mientras se mantiene; `↑` propulsa; `DISPARAR` dispara igual que `Espacio`.
+- [x] ASTEROIDES: se puede girar, propulsar y disparar a la vez con tres dedos.
+- [x] BLOQUE BUSTER: mantener `←` o `→` mueve la pala; `LANZAR` lanza la pelota.
+- [x] CAÍDA: mantener `←` o `→` repite el movimiento con el mismo ritmo que la tecla; mantener `↓` baja; `GIRAR` gira una vez por toque; `SOLTAR` suelta la pieza.
+- [x] SERPENTINA: cada flecha gira una vez por toque, con la misma cola de 2 giros que el teclado.
 
 **Toque**
 
-- [ ] Deslizar el dedo de `←` a `→` sin levantarlo cambia de dirección.
-- [ ] Sacar el dedo de todos los botones suelta la acción.
-- [ ] Pausar con un botón mantenido lo suelta; al reanudar no sigue pulsado.
-- [ ] Una pulsación larga en el mando no abre ningún menú ni selecciona texto.
-- [ ] Tocar dos veces seguidas el mando o el canvas no hace zoom.
-- [ ] Fuera del canvas y del mando, la página sigue haciendo scroll.
+- [x] Deslizar el dedo de `←` a `→` sin levantarlo cambia de dirección.
+- [x] Sacar el dedo de todos los botones suelta la acción.
+- [x] Pausar con un botón mantenido lo suelta; al reanudar no sigue pulsado.
+- [x] Una pulsación larga en el mando no abre ningún menú ni selecciona texto.
+- [x] Tocar dos veces seguidas el mando o el canvas no hace zoom.
+- [x] Fuera del canvas y del mando, la página sigue haciendo scroll.
 
 **Pantalla**
 
-- [ ] A 390 × 844 (vertical), el mando está bajo el canvas y no hay scroll horizontal.
-- [ ] A 844 × 390 (horizontal), la cruceta está a la izquierda del canvas, los botones a la derecha, y barra, canvas y mando caben sin scroll.
-- [ ] Al girar el móvil durante la partida, el juego sigue y el mando cambia de sitio.
+- [x] A 390 × 844 (vertical), el mando está bajo el canvas y no hay scroll horizontal.
+- [x] A 844 × 390 (horizontal), la cruceta está a la izquierda del canvas, los botones a la derecha, y barra, canvas y mando caben sin scroll.
+- [x] Al girar el móvil durante la partida, el juego sigue y el mando cambia de sitio.
 
 **General**
 
-- [ ] Con teclado, los cuatro juegos funcionan igual que antes, incluidos `P`, `Espacio` y las teclas mantenidas.
-- [ ] Los cinco juegos simulados no cambian.
-- [ ] Guardar una marca jugando en táctil funciona igual que con teclado.
-- [ ] Tras la migración, las fichas de los cuatro juegos dicen `TECLADO / TÁCTIL`.
-- [ ] El SQL del repo coincide con el aplicado y no hay avisos nuevos de seguridad.
-- [ ] Las guías de `/nuevo-juego` piden `press`, `release` y `TOUCH`, y no mencionan el aviso del teclado.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] Con teclado, los cuatro juegos funcionan igual que antes, incluidos `P`, `Espacio` y las teclas mantenidas.
+- [x] Los cinco juegos simulados no cambian.
+- [x] Guardar una marca jugando en táctil funciona igual que con teclado.
+- [x] Tras la migración, las fichas de los cuatro juegos dicen `TECLADO / TÁCTIL`.
+- [x] El SQL del repo coincide con el aplicado y no hay avisos nuevos de seguridad.
+- [x] Las guías de `/nuevo-juego` piden `press`, `release` y `TOUCH`, y no mencionan el aviso del teclado.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ---
 
