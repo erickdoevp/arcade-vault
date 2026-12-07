@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Pantalla táctil sin ratón y en horizontal: el mando va a los lados del canvas. */
+@custom-variant touch-landscape (@media (orientation: landscape) and (any-pointer: coarse) and (not (any-pointer: fine)));
+
 /* ===== ARCADE VAULT — theme =====
  * Ported from references/templates/styles.css.
  * Fonts are loaded with next/font in app/layout.tsx. The stacks below name
@@ -371,6 +374,18 @@
   .crt-bottom .led::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%;
     background: var(--green); box-shadow: 0 0 6px var(--green);
+  }
+
+  /* ===== touch controls =====
+   * Only on the canvas and the touch pad: no zoom, scroll, selection,
+   * long-press menu or tap highlight. The rest of the page keeps them.
+   */
+  .touch-guard {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* ===== game skins =====

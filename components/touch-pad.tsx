@@ -25,6 +25,7 @@ type TouchPadProps = {
   skin: string;
   press: (action: GameAction) => void;
   release: (action: GameAction) => void;
+  className?: string; // posición en la pantalla del juego
 };
 // Mando virtual: cruceta a la izquierda y botones de acción a la derecha.
 // Cada dedo se sigue por su `pointerId`: varios dedos pulsan a la vez y un dedo
@@ -35,6 +36,7 @@ export function TouchPad({
   skin,
   press,
   release,
+  className = '',
 }: TouchPadProps) {
   const active = phase === 'running';
   const padRef = useRef<HTMLDivElement>(null);
@@ -109,12 +111,13 @@ export function TouchPad({
       ref={padRef}
       data-skin={skin}
       aria-hidden={!active}
-      className={`${TOUCH_FLEX} mt-4 touch-none items-end justify-between gap-4 select-none ${active ? '' : 'opacity-40'}`}
+      className={`${TOUCH_FLEX} mt-4 touch-guard items-end justify-between gap-4 ${active ? '' : 'opacity-40'} ${className}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
       onLostPointerCapture={onPointerEnd}
+      onContextMenu={(e) => e.preventDefault()}
     >
       <div className="grid grid-cols-[repeat(3,3.5rem)] grid-rows-[repeat(3,3.5rem)] gap-1">
         {layout.pad.map((direction) => (

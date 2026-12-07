@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/button";
 import { useUser } from "@/components/user-provider";
 
@@ -35,6 +35,20 @@ export function Nav() {
   const active = activeSection(pathname);
   const close = () => setOpen(false);
 
+  // Publica el alto de la barra en `--nav-h`: la pantalla de juego en horizontal táctil lo resta.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty("--nav-h", `${nav.offsetHeight}px`));
+    observer.observe(nav);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--nav-h");
+    };
+  }, []);
+
   const desktopLink = (section: Section) =>
     `${DESKTOP_LINK} ${active === section ? DESKTOP_LINK_ACTIVE : DESKTOP_LINK_IDLE}`;
   const mobileLink = (section: Section) =>
@@ -42,7 +56,7 @@ export function Nav() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 flex items-center gap-6 px-8 py-3.5 max-[840px]:gap-3 max-[840px]:px-4 max-[840px]:py-3 bg-linear-to-b from-[rgba(10,10,15,0.92)] to-[rgba(10,10,15,0.78)] backdrop-blur-[8px] border-b border-line">
+      <nav ref={navRef} className="sticky top-0 z-50 flex items-center gap-6 px-8 py-3.5 max-[840px]:gap-3 max-[840px]:px-4 max-[840px]:py-3 bg-linear-to-b from-[rgba(10,10,15,0.92)] to-[rgba(10,10,15,0.78)] backdrop-blur-[8px] border-b border-line">
         <Link href="/" onClick={close} className="flex items-center gap-2.5 cursor-pointer">
           <div className="size-7 border border-white/18 [background-blend-mode:screen] bg-[linear-gradient(45deg,var(--magenta)_0_50%,transparent_50%),linear-gradient(-45deg,var(--cyan)_0_50%,transparent_50%)] shadow-[0_0_12px_rgba(0,245,255,0.55),inset_0_0_6px_rgba(255,0,110,0.5)]" />
           <div className="neon-cyan font-pixel text-[12px] tracking-[0.12em]">
