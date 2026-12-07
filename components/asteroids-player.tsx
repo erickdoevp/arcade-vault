@@ -16,6 +16,6 @@ const CONTROLS: GameControl[] = [
 
 export function AsteroidsPlayer({ game }: { game: Game }) {
   return (
-    <CanvasGamePlayer game={game} createEngine={createAsteroids} initialHud={INITIAL_HUD} controls={CONTROLS} />
+    <CanvasGamePlayer game={game} createEngine={createAsteroids} initialHud={INITIAL_HUD} controls={CONTROLS} skins />
   );
 }

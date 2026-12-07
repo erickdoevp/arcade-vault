@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button, ButtonLink } from "@/components/button";
 import { useUser } from "@/components/user-provider";
 import type { Game } from "@/lib/games";
@@ -11,10 +11,11 @@ type GameOverModalProps = {
   score: number;
   title?: string;
   onRestart: () => void;
+  children?: ReactNode; // extra antes de los botones, como el selector de skin
 };
 
 // Se monta al terminar la partida, así que cada partida empieza con un id y un estado nuevos.
-export function GameOverModal({ game, score, title = "FIN DEL JUEGO", onRestart }: GameOverModalProps) {
+export function GameOverModal({ game, score, title = "FIN DEL JUEGO", onRestart, children }: GameOverModalProps) {
   return (
     <div className="fixed inset-0 z-80 flex items-center justify-center bg-black/70 p-5">
       <div className="relative w-[min(480px,96vw)] border border-magenta bg-bg-2 p-8 text-center shadow-[0_0_30px_rgba(255,0,110,0.4),inset_0_0_16px_rgba(255,0,110,0.18)] before:pointer-events-none before:absolute before:inset-1 before:border before:border-dashed before:border-[rgba(255,0,110,0.4)] before:content-['']">
@@ -26,6 +27,7 @@ export function GameOverModal({ game, score, title = "FIN DEL JUEGO", onRestart 
           {score.toLocaleString("es-ES")}
         </div>
         <SaveScore game={game} score={score} />
+        {children && <div className="mt-[22px]">{children}</div>}
         <div className="mt-[18px] flex flex-wrap justify-center gap-2.5">
           <Button onClick={onRestart}>JUGAR DE NUEVO</Button>
           <ButtonLink href="/games" variant="magenta">

@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { GameHud } from "@/components/game-hud";
 import { GameOverModal } from "@/components/game-over-modal";
+import { SkinPicker, useSkin } from "@/components/skin-picker";
 import { useUser } from "@/components/user-provider";
 import type { CreateEngine, GameEngine, GameHudState } from "@/lib/game-engine";
 import type { Game } from "@/lib/games";
+import { DEFAULT_SKIN, type SkinId } from "@/lib/skins";
 
 export type GameControl = { keys: string; action: string };
 
@@ -18,25 +20,50 @@ type CanvasGamePlayerProps = {
   createEngine: CreateEngine; // debe ser una función fija, no creada en cada render
   initialHud: GameHudState;
   controls: GameControl[];
+  skins?: boolean; // true: el juego ya tiene sus skins y muestra el selector
 };
 
 // Pantalla común de los juegos reales: barra, canvas, estados y ventana de fin.
-export function CanvasGamePlayer({ game, createEngine, initialHud, controls }: CanvasGamePlayerProps) {
+export function CanvasGamePlayer({ game, createEngine, initialHud, controls, skins = false }: CanvasGamePlayerProps) {
   const { user, loading } = useUser();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GameEngine>(null);
   const [hud, setHud] = useState<GameHudState>(initialHud);
   const name = user?.name ?? (loading ? "" : "INVITADO");
 
+  // Skins: el motor lee los colores al crearse, así que se rehace al cambiar de skin.
+  // En la ventana de fin no se rehace (cerraría la ventana): la nueva se usa al jugar de nuevo.
+  const storedSkin = useSkin(game.id);
+  const skin = skins ? storedSkin : DEFAULT_SKIN;
+  const [overSkin, setOverSkin] = useState<SkinId>(DEFAULT_SKIN);
+  const engineSkin = hud.phase === "over" ? overSkin : skin;
+  const startOnCreate = useRef(false);
+
   useEffect(() => {
     if (!canvasRef.current) return;
-    const engine = createEngine(canvasRef.current, setHud);
+    const engine = createEngine(canvasRef.current, (next) => {
+      if (next.phase === "over") setOverSkin(engineSkin);
+      setHud(next);
+    });
     engineRef.current = engine;
+    if (startOnCreate.current) {
+      startOnCreate.current = false;
+      engine.start();
+    }
     return () => {
       engine.destroy();
       engineRef.current = null;
     };
-  }, [createEngine]);
+  }, [createEngine, engineSkin]);
+
+  const restart = () => {
+    if (skin === overSkin) {
+      engineRef.current?.start();
+      return;
+    }
+    startOnCreate.current = true;
+    setHud((current) => ({ ...current, phase: "ready" }));
+  };
 
   // El foco pasa al juego al empezar y al continuar, para que `Espacio` no pulse un botón.
   // También al pausar: con el foco en el botón, `P` no podría reanudar.
@@ -63,7 +90,7 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls }: C
         onEnd={() => engineRef.current?.end()}
       />
 
-      <div className="crt">
+      <div className="crt" data-skin={engineSkin}>
         <div className="crt-screen">
           <canvas
             ref={canvasRef}
@@ -86,6 +113,11 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls }: C
                 <p className={`${TOUCH_SHOW} pixel mx-auto my-[clamp(12px,3vw,32px)] text-[clamp(8px,1.4vw,13px)] leading-[1.8] text-yellow`}>
                   NECESITAS UN TECLADO PARA JUGAR
                 </p>
+                {skins && (
+                  <div className="mb-[clamp(12px,2.5vw,28px)]">
+                    <SkinPicker gameId={game.id} value={skin} onSpace={() => engineRef.current?.start()} />
+                  </div>
+                )}
                 <div className="pixel blink text-[clamp(8px,1.4vw,13px)] text-ink">PULSA ESPACIO PARA EMPEZAR</div>
               </div>
             </div>
@@ -113,8 +145,10 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls }: C
           game={game}
           score={hud.score}
           title={hud.won ? "¡VICTORIA!" : undefined}
-          onRestart={() => engineRef.current?.start()}
-        />
+          onRestart={restart}
+        >
+          {skins && <SkinPicker gameId={game.id} value={skin} />}
+        </GameOverModal>
       )}
     </div>
   );

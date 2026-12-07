@@ -6,14 +6,17 @@ Skins obligatorias: NEÓN (`neon`, por defecto), RETRO (`retro`) y CLÁSICO (`cl
 
 ## Sistema común
 
-- Estado: ❌ sin crear
-- Archivos: `lib/skins.ts`, bloques `[data-skin]` en `app/globals.css`, selector en `components/canvas-game-player.tsx` y `components/game-player.tsx`.
+- Estado: ✅ creado (2026-12-07, con ASTEROIDES)
+- Archivos: `lib/skins.ts`, bloques `[data-skin]` en `app/globals.css`, selector en `components/skin-picker.tsx`, usado por `components/canvas-game-player.tsx` (y por `components/game-player.tsx` cuando un simulado tenga skins).
+- `CanvasGamePlayer` solo muestra el selector si el player le pasa `skins`. Sin `skins`, el juego queda en NEÓN (`data-skin="neon"`, sin bloque CSS).
+- El selector sale en la pantalla de inicio y dentro de la ventana de fin. En la ventana de fin, la skin nueva se aplica al pulsar JUGAR DE NUEVO.
+- Variables nuevas en `:root` (valores NEÓN): `--flame`, `--canvas-bg` y `--glow`.
 
 ## Estado por juego
 
 | Juego | Id | Tipo | NEÓN | RETRO | CLÁSICO | Otras | Colores a mano pendientes | Actualizado |
 | ----- | -- | ---- | ---- | ----- | ------- | ----- | ------------------------- | ----------- |
-| ASTEROIDES | `asteroides` | Real | ✅ | ❌ | ❌ | — | `FLAME`, `GLOW = 10`, fondo `#000` | 2026-12-07 |
+| ASTEROIDES | `asteroides` | Real | ✅ | ✅ | ✅ | — | — | 2026-12-07 |
 | BLOQUE BUSTER | `bloque-buster` | Real | ✅ | ❌ | ❌ | — | `red: "#ff3b30"`, `pink: "#ff7ad9"`, `GLOW = 10`, fondo `#000` | 2026-12-07 |
 | CAÍDA | `caida` | Real | ✅ | ❌ | ❌ | — | piezas `#b44dff`, `#3d7bff`, `#ff7700`, `GLOW = 10`, fondo `#000` | 2026-12-07 |
 | SERPENTINA | `serpentina` | Real | ✅ | ❌ | ❌ | — | frutas `#ff3b30`, `#ff7700`, `#b44dff`, `#3d7bff`, ojos `#000`, `GLOW = 10`, fondo `#000` | 2026-12-07 |
@@ -25,9 +28,24 @@ Skins obligatorias: NEÓN (`neon`, por defecto), RETRO (`retro`) y CLÁSICO (`cl
 
 Notas:
 
-- Los cinco simulados comparten la misma escena (`.game-arena` en `app/globals.css`, líneas 365 a 403). Al dar skins a uno, el cambio de CSS sirve para los cinco, pero cada uno necesita su selector en `GamePlayer`.
-- Los cuatro motores reales tienen `GLOW = 10` fijo y pintan el fondo con `"#000"`. Ninguno lee `--glow` ni una variable de fondo.
+- Los cinco simulados comparten la misma escena (`.game-arena` en `app/globals.css`, líneas 453 a 495). Al dar skins a uno, el cambio de CSS sirve para los cinco, pero cada uno necesita su selector en `GamePlayer`.
+- BLOQUE BUSTER, CAÍDA y SERPENTINA tienen `GLOW = 10` fijo y pintan el fondo con `"#000"`. No leen `--glow` ni `--canvas-bg`. ASTEROIDES ya los lee.
 
 ## Paletas por juego
 
-Aún no hay juegos implementados.
+### ASTEROIDES
+
+| Elemento | Variable | NEÓN | RETRO | CLÁSICO |
+| -------- | -------- | ---- | ----- | ------- |
+| Nave, texto 3x, partículas de la nave, título | `--cyan` | `#00f5ff` | `#b6ffc4` | `#ffffff` |
+| Asteroides y sus partículas | `--magenta` | `#ff006e` | `#33e86a` | `#ff2b2b` |
+| Balas y rombo 3x | `--yellow` | `#f5ff00` | `#eaffe4` | `#ffe600` |
+| Llama del propulsor | `--flame` | `rgba(255, 130, 0, 0.85)` | `rgba(140, 255, 160, 0.7)` | `#ff8a00` |
+| Fondo del canvas | `--canvas-bg` | `#000` | `#020c05` | `#000` |
+| Brillo (radio) | `--glow` | `10` | `4` | `0` (sin halo en partículas) |
+| Texto de la pantalla de inicio | `--ink` | `#e6e9ff` | `#b6ffc4` | `#ffffff` |
+| Texto secundario | `--ink-dim` | `#8a8fb5` | `#4c9a5e` | `#a0a0a0` |
+| Texto del pie del CRT | `--ink-faint` | `#4a4f70` | `#2c5c38` | `#6a6a6a` |
+| Luz «SEÑAL OK» | `--green` | `#00ff88` | `#33ff66` | `#00d000` |
+
+Extras de pantalla: RETRO marca más las líneas de barrido (`.crt-screen::after`) y tiñe de verde el brillo del marco. CLÁSICO quita líneas de barrido, sombras y brillos del marco y del texto.

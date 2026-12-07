@@ -27,28 +27,38 @@ const randInt = (min: number, max: number) => Math.floor(rand(min, max + 1));
 
 // ── Aspecto ──────────────────────────────────────────────────────────────────
 
-// Los colores salen de las variables CSS de la plataforma.
-type Theme = { cyan: string; magenta: string; yellow: string; font: string };
+// Los colores y el brillo salen de las variables CSS: cada skin les da su valor.
+type Theme = {
+  cyan: string;
+  magenta: string;
+  yellow: string;
+  flame: string;
+  background: string;
+  glow: number; // radio del brillo, en unidades del mundo
+  font: string;
+};
 
-const FLAME = "rgba(255, 130, 0, 0.85)";
-const GLOW = 10; // radio del brillo, en unidades del mundo
 const MAX_DPR = 2;
 
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
   const read = (name: string) => css.getPropertyValue(name).trim();
+  const glow = Number.parseFloat(read("--glow"));
   return {
     cyan: read("--cyan"),
     magenta: read("--magenta"),
     yellow: read("--yellow"),
+    flame: read("--flame"),
+    background: read("--canvas-bg") || "#000",
+    glow: Number.isFinite(glow) ? glow : 10,
     font: read("--pixel") || "monospace",
   };
 }
 
 // `shadowBlur` ignora la escala del canvas, así que se aplica a mano.
-function setGlow(ctx: Ctx, color: string) {
+function setGlow(ctx: Ctx, theme: Theme, color: string) {
   ctx.shadowColor = color;
-  ctx.shadowBlur = GLOW * ctx.getTransform().a;
+  ctx.shadowBlur = theme.glow * ctx.getTransform().a;
 }
 
 // ── Balas ────────────────────────────────────────────────────────────────────
@@ -288,8 +298,8 @@ class Ship {
       ctx.moveTo(-8, -4);
       ctx.lineTo(-8 - rand(6, 14), 0);
       ctx.lineTo(-8, 4);
-      ctx.strokeStyle = FLAME;
-      setGlow(ctx, FLAME);
+      ctx.strokeStyle = theme.flame;
+      setGlow(ctx, theme, theme.flame);
       ctx.stroke();
     }
 
@@ -331,9 +341,11 @@ class Particle {
     ctx.lineTo(this.x - this.vx * 0.05, this.y - this.vy * 0.05);
     // El brillo es un trazo ancho y tenue: más barato que una sombra por partícula.
     const alpha = Math.max(0, this.ttl / this.life);
-    ctx.globalAlpha = alpha * 0.25;
-    ctx.lineWidth = 5;
-    ctx.stroke();
+    if (theme.glow > 0) {
+      ctx.globalAlpha = alpha * 0.25;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
     ctx.globalAlpha = alpha;
     ctx.lineWidth = 1.2;
     ctx.stroke();
@@ -585,16 +597,16 @@ export function createAsteroids(
     if (window.devicePixelRatio !== dpr) fit();
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = theme.background;
     ctx.fillRect(0, 0, W, H);
 
     particles.forEach((p) => p.draw(ctx, theme));
-    setGlow(ctx, theme.magenta);
+    setGlow(ctx, theme, theme.magenta);
     asteroids.forEach((a) => a.draw(ctx, theme));
-    setGlow(ctx, theme.yellow);
+    setGlow(ctx, theme, theme.yellow);
     powerUps.forEach((p) => p.draw(ctx, theme));
     bullets.forEach((b) => b.draw(ctx, theme));
-    setGlow(ctx, theme.cyan);
+    setGlow(ctx, theme, theme.cyan);
     ship.draw(ctx, theme);
 
     if (ship.tripleShot > 0 && phase !== "over") {
