@@ -6,8 +6,8 @@ Se usa al implementar una spec creada con `nuevo-juego`. Ejemplo completo: `lib/
 
 | Pieza | Trabajo |
 | --- | --- |
-| `lib/{motor}.ts` | Reglas, teclado, bucle y dibujo. No usa React. |
-| `components/{motor}-player.tsx` | Componente de cliente: conecta motor, barra, estados y ventana de fin. |
+| `lib/{motor}.ts` | Reglas, teclado, mando táctil (`press` y `release`), bucle y dibujo. No usa React. |
+| `components/{motor}-player.tsx` | Componente de cliente: pasa a `CanvasGamePlayer` su motor, `CONTROLS` y `TOUCH`. |
 | `app/games/[id]/play/page.tsx` | Elige el jugador según el id. |
 | `GameHud` y `GameOverModal` | Ya existen. Reutilizarlos. |
 
@@ -31,12 +31,15 @@ Los juegos sin motor siguen usando `GamePlayer`.
 ```ts
 export type GamePhase = "ready" | "running" | "paused" | "over";
 export type GameHudState = { score: number; lives: number; level: number; phase: GamePhase };
+export type GameAction = "left" | "right" | "up" | "down" | "a" | "b"; // botones del mando táctil
 export type GameEngine = {
   start(): void; // desde "ready" u "over"
   pause(): void; // solo desde "running"
   resume(): void; // solo desde "paused"
   end(): void; // desde "running" o "paused"
   destroy(): void;
+  press(action: GameAction): void; // igual que pulsar su tecla
+  release(action: GameAction): void; // igual que soltar su tecla
 };
 export type CreateEngine = (canvas: HTMLCanvasElement, onHud: (hud: GameHudState) => void) => GameEngine;
 ```
@@ -69,8 +72,29 @@ export type CreateEngine = (canvas: HTMLCanvasElement, onHud: (hud: GameHudState
 - Suelta todas las teclas al pausar, perder el foco o terminar.
 - Da el foco al canvas al empezar, pausar y reanudar.
 - Decide qué ocurre al mantener una tecla. Mover puede repetirse; disparar, rotar o soltar una pieza normalmente no.
-- Con ratón o táctil, convierte la posición a 800 × 600 y pon los eventos en el canvas.
-- Si solo hay teclado, muestra `NECESITAS UN TECLADO PARA JUGAR` en pantallas táctiles.
+- Con ratón o gestos, convierte la posición a 800 × 600 y pon los eventos en el canvas.
+
+## Mando táctil
+
+En pantallas táctiles sin ratón, `CanvasGamePlayer` muestra un mando con cruceta y botones, y el botón `EMPEZAR`. El motor solo implementa `press` y `release`:
+
+- `press(x)` hace lo mismo que el `keydown` de su tecla, y `release(x)`, lo mismo que el `keyup`. Mantener un botón equivale a mantener la tecla.
+- No simules eventos de teclado. Saca el trabajo de cada tecla a funciones (`pressKey`, `releaseKey`) y llámalas desde `onKeyDown`, `onKeyUp`, `press` y `release`. Una tabla `ACTION_KEYS` da la tecla de cada acción.
+- `press` de una acción ya pulsada se ignora, como `e.repeat`. Las acciones que el juego no usa, también.
+- `press` solo actúa en `running`. `a` nunca empieza la partida: eso lo hace `EMPEZAR`.
+- Pausar, terminar o perder el foco suelta también las acciones del mando.
+- Si el juego no guarda teclas mantenidas (por ejemplo, un giro por toque), lleva un `Set` de acciones pulsadas y vacíalo al empezar, pausar, reanudar y terminar.
+
+El player define `TOUCH` junto a `CONTROLS`:
+
+```ts
+const TOUCH: TouchLayout = {
+  pad: ["left", "up", "right"], // flechas visibles de la cruceta
+  buttons: [{ action: "a", label: "DISPARAR" }], // de izquierda a derecha, con su texto
+};
+```
+
+La cruceta solo lleva flechas; el texto va bajo `a` y `b`. Ejemplos: `components/asteroids-player.tsx` y `components/caida-player.tsx`.
 
 ## Adaptar código existente
 

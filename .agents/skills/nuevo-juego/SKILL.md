@@ -73,7 +73,8 @@ Decide siempre estos puntos:
 | Posición | La actual si ya existe; si es nuevo, la última. Los 6 primeros salen en la portada. |
 | Reglas | Copiar el original, sin sus trampas. |
 | Aspecto | Neón, dibujado en canvas, sin imágenes. |
-| Entrada | Teclado. Ratón o táctil solo si encaja y se pide. |
+| Entrada | Teclado y mando táctil. Gestos o ratón solo si encajan y se piden. |
+| Mando táctil | Cruceta con las flechas que use el juego y hasta dos botones (`a`, `b`) con su texto. Cada botón hace lo mismo que su tecla. La pausa sigue en la barra. |
 | Sonido | No, salvo que se pida. |
 | Puntos máximos | Cálculo explicado (ver `references/plataforma.md`). |
 | Final | Qué termina la partida y si existe la victoria. |
