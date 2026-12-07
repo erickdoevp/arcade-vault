@@ -17,6 +17,6 @@ const CONTROLS: GameControl[] = [
 
 export function CaidaPlayer({ game }: { game: Game }) {
   return (
-    <CanvasGamePlayer game={game} createEngine={createCaida} initialHud={INITIAL_HUD} controls={CONTROLS} />
+    <CanvasGamePlayer game={game} createEngine={createCaida} initialHud={INITIAL_HUD} controls={CONTROLS} skins />
   );
 }

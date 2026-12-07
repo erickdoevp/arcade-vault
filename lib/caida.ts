@@ -58,37 +58,55 @@ function rotate(shape: Shape): Shape {
 
 // ── Aspecto ──────────────────────────────────────────────────────────────────
 
+// Los colores, el brillo y el relleno salen de las variables CSS: cada skin les da su valor.
 type Theme = {
   pieces: string[]; // por número de pieza; el 0 no se usa
   border: string;
   grid: string;
   label: string;
   value: string;
+  background: string;
+  glow: number; // radio del brillo, en unidades del mundo
+  fill: number; // opacidad del interior de las piezas
   font: string;
 };
 
-const GLOW = 10; // radio del brillo, en unidades del mundo
 const MAX_DPR = 2;
 const GHOST_ALPHA = 0.2;
-const TUBE_ALPHA = 0.4; // interior de las piezas
 
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
   const read = (name: string) => css.getPropertyValue(name).trim();
+  const number = (name: string, fallback: number) => {
+    const value = Number.parseFloat(read(name));
+    return Number.isFinite(value) ? value : fallback;
+  };
   return {
-    pieces: ["", read("--cyan"), read("--yellow"), "#b44dff", read("--green"), read("--magenta"), "#3d7bff", "#ff7700"],
+    pieces: [
+      "",
+      read("--cyan"),
+      read("--yellow"),
+      read("--purple"),
+      read("--green"),
+      read("--magenta"),
+      read("--blue"),
+      read("--orange"),
+    ],
     border: read("--cyan"),
     grid: read("--line-2"),
     label: read("--ink-dim"),
     value: read("--ink"),
+    background: read("--canvas-bg") || "#000",
+    glow: number("--glow", 10),
+    fill: number("--fill-alpha", 0.4),
     font: read("--pixel") || "monospace",
   };
 }
 
 // `shadowBlur` ignora la escala del canvas, así que se aplica a mano.
-function setGlow(ctx: Ctx, color: string) {
+function setGlow(ctx: Ctx, theme: Theme, color: string) {
   ctx.shadowColor = color;
-  ctx.shadowBlur = GLOW * ctx.getTransform().a;
+  ctx.shadowBlur = theme.glow * ctx.getTransform().a;
 }
 
 // ── Motor ────────────────────────────────────────────────────────────────────
@@ -358,13 +376,13 @@ export function createCaida(
         }),
       );
       ctx.fillStyle = color;
-      ctx.globalAlpha = ghost ? GHOST_ALPHA : TUBE_ALPHA;
+      ctx.globalAlpha = ghost ? GHOST_ALPHA : theme.fill;
       ctx.fill();
       ctx.globalAlpha = 1;
       if (ghost) continue;
       ctx.strokeStyle = color;
       ctx.lineWidth = 3;
-      setGlow(ctx, color);
+      setGlow(ctx, theme, color);
       ctx.stroke();
       ctx.shadowBlur = 0;
     }
@@ -386,7 +404,7 @@ export function createCaida(
 
     ctx.strokeStyle = theme.border;
     ctx.lineWidth = 2;
-    setGlow(ctx, theme.border);
+    setGlow(ctx, theme, theme.border);
     ctx.strokeRect(BOARD_X - 1, BOARD_Y - 1, BOARD_W + 2, BOARD_H + 2);
     ctx.shadowBlur = 0;
   }
@@ -410,7 +428,7 @@ export function createCaida(
     if (window.devicePixelRatio !== dpr) fit();
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = theme.background;
     ctx.fillRect(0, 0, W, H);
 
     drawBoard();

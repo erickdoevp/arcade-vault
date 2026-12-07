@@ -30,6 +30,14 @@
   --flame: rgba(255, 130, 0, 0.85);
   --canvas-bg: #000;
   --glow: 10;
+  /* CAÍDA pieces (NEÓN): extra colours and fill opacity of the tubes */
+  --purple: #b44dff;
+  --blue: #3d7bff;
+  --orange: #ff7700;
+  --fill-alpha: 0.4;
+  /* BLOQUE BUSTER blocks (NEÓN): colours with no platform token */
+  --red: #ff3b30;
+  --pink: #ff7ad9;
   color-scheme: dark;
 }
 
@@ -381,6 +389,10 @@
     --flame: rgba(140, 255, 160, 0.7);
     --canvas-bg: #020c05;
     --glow: 4;
+    --purple: #7dff9a;
+    --blue: #1fb84a;
+    --orange: #a8f060;
+    --fill-alpha: 0.15;
     box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35, 0 30px 80px -20px rgba(51, 255, 102, 0.25);
   }
   [data-skin="retro"]::before { background: radial-gradient(120% 80% at 50% 30%, rgba(51, 255, 102, 0.05), transparent 60%); }
@@ -401,6 +413,10 @@
     --flame: #ff8a00;
     --canvas-bg: #000;
     --glow: 0;
+    --purple: #b030ff;
+    --blue: #2050ff;
+    --orange: #ff8a00;
+    --fill-alpha: 1;
     box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35;
   }
   [data-skin="clasico"]::before { background: none; }
@@ -408,6 +424,9 @@
   [data-skin="clasico"] .crt-screen::after { background: none; }
   [data-skin="clasico"] :is(.neon-cyan, .neon-yellow) { text-shadow: none; }
   [data-skin="clasico"] .crt-bottom .led::before { box-shadow: none; }
+  /* BLOQUE BUSTER blocks: retro = shades of green, clasico = flat orange and blue */
+  [data-skin="retro"] { --red: #1f9e45; --pink: #8dffa6; }
+  [data-skin="clasico"] { --red: #ff8a00; --pink: #2050ff; }
 
   /* skin picker: each option previews its own skin (fixed colours on purpose) */
   .skin-chip {

@@ -15,6 +15,6 @@ const CONTROLS: GameControl[] = [
 
 export function BloqueBusterPlayer({ game }: { game: Game }) {
   return (
-    <CanvasGamePlayer game={game} createEngine={createBloqueBuster} initialHud={INITIAL_HUD} controls={CONTROLS} />
+    <CanvasGamePlayer game={game} createEngine={createBloqueBuster} initialHud={INITIAL_HUD} controls={CONTROLS} skins />
   );
 }

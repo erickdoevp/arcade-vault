@@ -89,38 +89,52 @@ function buildBlocks(level: number): Block[] {
 
 // ── Aspecto ──────────────────────────────────────────────────────────────────
 
-type Theme = { blocks: Record<BlockColor, string>; paddle: string; ink: string; font: string };
+// Los colores, el relleno de los bloques y el brillo salen de las variables CSS: cada skin les da su valor.
+type Theme = {
+  blocks: Record<BlockColor, string>;
+  paddle: string;
+  ink: string;
+  background: string;
+  blockFill: number; // opacidad del interior de los bloques
+  glow: number; // radio del brillo, en unidades del mundo
+  font: string;
+};
 
-const GLOW = 10; // radio del brillo, en unidades del mundo
 const MAX_DPR = 2;
 const BLOCK_MARGIN = 2;
 const TUBE_LINE = 3;
 const READY_ALPHA = 0.5; // bloques detrás de la pantalla de inicio
-const TUBE_ALPHA = 0.4; // interior de los bloques
 
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
   const read = (name: string) => css.getPropertyValue(name).trim();
+  const number = (name: string, fallback: number) => {
+    const value = Number.parseFloat(read(name));
+    return Number.isFinite(value) ? value : fallback;
+  };
   return {
     blocks: {
-      red: "#ff3b30",
+      red: read("--red"),
       yellow: read("--yellow"),
       cyan: read("--cyan"),
       magenta: read("--magenta"),
-      pink: "#ff7ad9",
+      pink: read("--pink"),
       green: read("--green"),
       gray: read("--ink-dim"),
     },
     paddle: read("--cyan"),
     ink: read("--ink"),
+    background: read("--canvas-bg") || "#000",
+    blockFill: number("--fill-alpha", 0.4),
+    glow: number("--glow", 10),
     font: read("--pixel") || "monospace",
   };
 }
 
 // `shadowBlur` ignora la escala del canvas, así que se aplica a mano.
-function setGlow(ctx: Ctx, color: string) {
+function setGlow(ctx: Ctx, theme: Theme, color: string) {
   ctx.shadowColor = color;
-  ctx.shadowBlur = GLOW * ctx.getTransform().a;
+  ctx.shadowBlur = theme.glow * ctx.getTransform().a;
 }
 
 // ── Motor ────────────────────────────────────────────────────────────────────
@@ -373,12 +387,12 @@ export function createBloqueBuster(
     ctx.fillStyle = color;
     const alpha = ctx.globalAlpha;
     ctx.shadowBlur = 0;
-    ctx.globalAlpha = alpha * TUBE_ALPHA;
+    ctx.globalAlpha = alpha * theme.blockFill;
     ctx.fill();
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
     ctx.lineWidth = TUBE_LINE;
-    setGlow(ctx, color);
+    setGlow(ctx, theme, color);
     ctx.stroke();
   }
 
@@ -414,7 +428,7 @@ export function createBloqueBuster(
     if (window.devicePixelRatio !== dpr) fit();
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = theme.background;
     ctx.fillRect(0, 0, W, H);
 
     ctx.globalAlpha = phase === "ready" ? READY_ALPHA : 1; // así se lee el título
@@ -423,13 +437,13 @@ export function createBloqueBuster(
     drawBreaks();
 
     ctx.fillStyle = theme.paddle;
-    setGlow(ctx, theme.paddle);
+    setGlow(ctx, theme, theme.paddle);
     ctx.beginPath();
     ctx.roundRect(paddleX, PADDLE_Y, PADDLE_W, PADDLE_H, PADDLE_H / 2);
     ctx.fill();
 
     ctx.fillStyle = theme.ink;
-    setGlow(ctx, theme.ink);
+    setGlow(ctx, theme, theme.ink);
     ctx.beginPath();
     ctx.arc(ball.x + BALL / 2, ball.y + BALL / 2, BALL / 2, 0, Math.PI * 2);
     ctx.fill();
