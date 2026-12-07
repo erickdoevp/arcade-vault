@@ -43,6 +43,7 @@ They live in `.claude/agents/`.
 | `game-planner`  | Deciding which game to add or make real, and recording what the user accepts or rejects. It goes before `/nuevo-juego`; writes no specs and no code.                                   |
 | `game-jam`      | Turning a theme into one new game spec, without asking questions. Writes only `specs/game-jam/[game-id]/spec.md`, always as `Borrador`; writes no code.                                |
 | `skin-designer` | Checking that every game has at least three skins (`neon` by default, `retro`, `clasico`) and adding the missing ones in code. Changes only colours and glow, never rules or Supabase. |
+| `mobile-porter` | Checking that every page and the touch pad of the real games work on a phone (portrait, landscape, home screen), following SPEC 10. Records the state in `references/mobile-audit.md` and fixes one page or game per run, only the one the user names. Reviews the code, without Playwright. Never changes game rules or Supabase. |
 
 `game-planner` keeps its suggestions in `references/game-suggestions-todo.md` and its reasons in `.claude/agent-memory/game-planner/`. Both are shared through git. Let the agent update them.
 
@@ -69,7 +70,7 @@ No test framework is configured. Check changes in the browser with Playwright an
 - Route props use generated global types (`LayoutProps<"/">`, `PageProps<"/games/[id]">`).
 - Import alias: `@/*` maps to the repo root.
 - **Edit hook:** `.claude/hooks/format-and-lint.sh` runs after `Edit`/`Write`. It formats the **whole** file, and removes blank lines from JS/TS, CSS, JSON, YAML, HTML and shell files. Check `git diff --stat` afterwards; if it changed more than you meant to, keep only your changes without discarding the user's work.
-- `references/` holds original prototypes and games. Read them, never edit them. Exceptions: `game-planner` updates `game-suggestions-todo.md` and `skin-designer` updates `game-with-themes.md` there.
+- `references/` holds original prototypes and games. Read them, never edit them. Exceptions: `game-planner` updates `game-suggestions-todo.md`, `skin-designer` updates `game-with-themes.md`, and `mobile-porter` updates `mobile-audit.md` there.
 
 ## Routes
 
