@@ -1,7 +1,7 @@
 // Motor de ASTEROIDES. Adaptado de references/started-games/02-asteroids/game.js.
 // No usa React: avisa de los cambios de puntos, vidas, nivel o estado con `onHud`.
 
-import type { GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
+import type { GameAction, GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
 
 const W = 800;
 const H = 600;
@@ -13,6 +13,13 @@ const TRIPLE_SPREAD = 0.18;
 const RESPAWN_DELAY = 2;
 
 const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"]);
+// Tecla equivalente a cada acción del mando virtual.
+const ACTION_KEYS: Partial<Record<GameAction, string>> = {
+  left: "ArrowLeft",
+  right: "ArrowRight",
+  up: "ArrowUp",
+  a: "Space",
+};
 
 // ── Utilidades ───────────────────────────────────────────────────────────────
 
@@ -403,6 +410,17 @@ export function createAsteroids(
     shootPressed = false;
   }
 
+  // Las usan el teclado y el mando virtual.
+  function pressKey(code: string) {
+    if (phase !== "running" || keys.has(code)) return;
+    keys.add(code);
+    if (code === "Space") shootPressed = true;
+  }
+
+  function releaseKey(code: string) {
+    keys.delete(code);
+  }
+
   function onKeyDown(e: KeyboardEvent) {
     const isPauseKey = e.key.toLowerCase() === "p";
     if (phase === "over" || (!isPauseKey && !GAME_KEYS.has(e.code))) return;
@@ -427,15 +445,24 @@ export function createAsteroids(
       start();
       return; // este `Espacio` empieza la partida, no dispara
     }
-    if (phase !== "running") return;
-    keys.add(e.code);
-    if (e.code === "Space") shootPressed = true;
+    pressKey(e.code);
   }
 
   function onKeyUp(e: KeyboardEvent) {
     // macOS no avisa al soltar una tecla mientras Cmd está pulsada.
     if (e.key === "Meta") releaseKeys();
-    keys.delete(e.code);
+    releaseKey(e.code);
+  }
+
+  // ── Mando virtual ──
+  function press(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) pressKey(code);
+  }
+
+  function release(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) releaseKey(code);
   }
 
   function onVisibilityChange() {
@@ -699,5 +726,5 @@ export function createAsteroids(
   resizeObserver.observe(canvas);
   emitHud();
 
-  return { start, pause, resume, end, destroy };
+  return { start, pause, resume, end, destroy, press, release };
 }

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Pantalla táctil sin ratón y en horizontal: el mando va a los lados del canvas. */
+@custom-variant touch-landscape (@media (orientation: landscape) and (any-pointer: coarse) and (not (any-pointer: fine)));
+
 /* ===== ARCADE VAULT — theme =====
  * Ported from references/templates/styles.css.
  * Fonts are loaded with next/font in app/layout.tsx. The stacks below name
@@ -371,6 +374,76 @@
   .crt-bottom .led::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%;
     background: var(--green); box-shadow: 0 0 6px var(--green);
+  }
+
+  /* ===== touch controls =====
+   * Only on the canvas and the touch pad: no zoom, scroll, selection,
+   * long-press menu or tap highlight. The rest of the page keeps them.
+   */
+  .touch-guard {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Pad pieces share the CRT bezel colours, so they read as the same cabinet.
+   * Nothing glows at rest: only the pressed piece lights up, in its skin colour
+   * (`--key`), with a halo scaled by the skin's `--glow`.
+   */
+  .touch-pad[data-skin] { box-shadow: none; } /* the skin blocks draw the CRT frame on [data-skin] */
+  .touch-pad[data-active="false"] { opacity: 0.4; filter: saturate(0.35); }
+  .pad-arm,
+  .pad-hub {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-3);
+    box-shadow: inset 0 0 0 1px #2a2a35;
+    color: var(--ink-dim);
+  }
+  .pad-hub { background: radial-gradient(circle, #0c0c12 0 30%, var(--bg-3) 34%); }
+  .pad-arm { --key: var(--cyan); }
+  .pad-arm[data-dir="up"] { border-radius: 10px 10px 0 0; }
+  .pad-arm[data-dir="down"] { border-radius: 0 0 10px 10px; }
+  .pad-arm[data-dir="left"] { border-radius: 10px 0 0 10px; }
+  .pad-arm[data-dir="right"] { border-radius: 0 10px 10px 0; }
+  .pad-arm[data-pressed="true"] {
+    color: var(--key);
+    background: color-mix(in srgb, var(--key) 22%, var(--bg-3));
+    box-shadow:
+      inset 0 0 0 1px var(--key),
+      inset 0 2px 6px rgba(0, 0, 0, 0.6),
+      0 0 calc(var(--glow) * 1.4px) color-mix(in srgb, var(--key) 70%, transparent);
+  }
+  .pad-arm svg { filter: drop-shadow(0 0 calc(var(--glow) * 0.4px) currentColor); }
+  .pad-arm[data-pressed="false"] svg { filter: none; }
+
+  .arcade-btn {
+    position: relative;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--key) 18%, #2a2a35), var(--bg-3) 72%);
+    box-shadow:
+      0 0 0 3px #1b1b22,
+      0 0 0 4px #2a2a35,
+      inset 0 0 0 2px color-mix(in srgb, var(--key) 55%, transparent),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.45);
+  }
+  :is(.arcade-btn, .arcade-label)[data-key="a"] { --key: var(--magenta); }
+  :is(.arcade-btn, .arcade-label)[data-key="b"] { --key: var(--yellow); }
+  .arcade-btn[data-pressed="true"] {
+    transform: translateY(2px);
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--key) 55%, var(--bg-3)), color-mix(in srgb, var(--key) 18%, var(--bg-3)) 75%);
+    box-shadow:
+      0 0 0 3px #1b1b22,
+      0 0 0 4px color-mix(in srgb, var(--key) 60%, #2a2a35),
+      inset 0 0 0 2px var(--key),
+      inset 0 3px 6px rgba(0, 0, 0, 0.5),
+      0 0 calc(var(--glow) * 2.2px) var(--key);
+  }
+  .arcade-label { color: var(--ink-dim); transition: color 80ms; }
+  .arcade-btn[data-pressed="true"] + .arcade-label { color: var(--key); }
+  @media (prefers-reduced-motion: no-preference) {
+    .arcade-btn { transition: transform 60ms ease-out, box-shadow 60ms ease-out; }
   }
 
   /* ===== game skins =====

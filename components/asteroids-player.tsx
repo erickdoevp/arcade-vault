@@ -1,6 +1,6 @@
 "use client";
 
-import { CanvasGamePlayer, type GameControl } from "@/components/canvas-game-player";
+import { CanvasGamePlayer, type GameControl, type TouchLayout } from "@/components/canvas-game-player";
 import { createAsteroids } from "@/lib/asteroids";
 import type { GameHudState } from "@/lib/game-engine";
 import type { Game } from "@/lib/games";
@@ -14,8 +14,13 @@ const CONTROLS: GameControl[] = [
   { keys: "P", action: "PAUSA" },
 ];
 
+const TOUCH: TouchLayout = {
+  pad: ["left", "up", "right"],
+  buttons: [{ action: "a", label: "DISPARAR" }],
+};
+
 export function AsteroidsPlayer({ game }: { game: Game }) {
   return (
-    <CanvasGamePlayer game={game} createEngine={createAsteroids} initialHud={INITIAL_HUD} controls={CONTROLS} skins />
+    <CanvasGamePlayer game={game} createEngine={createAsteroids} initialHud={INITIAL_HUD} controls={CONTROLS} touch={TOUCH} skins />
   );
 }

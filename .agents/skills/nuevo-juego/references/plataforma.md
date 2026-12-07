@@ -41,7 +41,7 @@ insert into public.games
   (id, title, short, long, cat, cover, color, controls, sort_order)
 select
   '{id}', '{TÍTULO}', '{frase corta}', '{descripción}',
-  '{CATEGORÍA}', 'cover-{id}', '{color}', 'TECLADO', max(sort_order) + 1
+  '{CATEGORÍA}', 'cover-{id}', '{color}', 'TECLADO / TÁCTIL', max(sort_order) + 1
 from public.games;
 ```
 
@@ -58,7 +58,7 @@ Juego simulado que pasa a ser real:
 
 ```sql
 update public.games
-set short = '{frase}', long = '{descripción}', controls = 'TECLADO'
+set short = '{frase}', long = '{descripción}', controls = 'TECLADO / TÁCTIL'
 where id = '{id}';
 ```
 

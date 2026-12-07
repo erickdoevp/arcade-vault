@@ -41,7 +41,7 @@
 | `cat` | {categoría} |
 | `cover` | `{clase}` |
 | `color` | {color} |
-| `controls` | {controles} |
+| `controls` | `TECLADO / TÁCTIL` |
 | `sort_order` | {posición} |
 | `max_score` | {máximo}: {cuenta} |
 
@@ -72,13 +72,21 @@ No hay tablas nuevas. {SQL de las dos migraciones.}
 | `P` | Pausar o continuar |
 | {tecla} | {acción y si se repite al mantenerla} |
 
+**Mando táctil** (`TOUCH`):
+
+| Botón | Tecla | Acción |
+| --- | --- | --- |
+| {`left`, `right`, `up` o `down`} | {tecla} | {acción} |
+| `a`: {TEXTO} | {tecla} | {acción} |
+| `b`: {TEXTO} | {tecla} | {acción, o quitar la fila} |
+
 ---
 
 ## Estados y aspecto
 
 | Estado | Qué se ve |
 | --- | --- |
-| `ready` | {inicio y aviso táctil} |
+| `ready` | {inicio; en táctil, botón `EMPEZAR` y mando atenuado} |
 | `running` | {partida y datos dentro del canvas} |
 | `paused` | {pausa} |
 | `over` | {fin o victoria} |

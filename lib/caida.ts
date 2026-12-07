@@ -1,7 +1,7 @@
 // Motor de CAÍDA. Adaptado de references/started-games/03-tetris/game.js.
 // No usa React: avisa de los cambios de puntos, nivel o estado con `onHud`.
 
-import type { GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
+import type { GameAction, GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
 
 const W = 800;
 const H = 600;
@@ -25,6 +25,14 @@ const MAX_FRAME = 50;
 const LINE_SCORES = [0, 100, 300, 500, 800];
 const KICKS = [0, -1, 1, -2, 2];
 const SCROLL_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"]);
+// Tecla equivalente a cada acción del mando virtual.
+const ACTION_KEYS: Partial<Record<GameAction, string>> = {
+  left: "ArrowLeft",
+  right: "ArrowRight",
+  down: "ArrowDown",
+  a: "ArrowUp",
+  b: "Space",
+};
 
 type Ctx = CanvasRenderingContext2D;
 type Shape = readonly (readonly number[])[];
@@ -261,6 +269,26 @@ export function createCaida(
     if (wasActive) sideWait = SIDE_DELAY;
   }
 
+  // Las usan el teclado y el mando virtual.
+  function pressKey(code: string) {
+    if (phase !== "running" || keys.has(code)) return;
+    keys.add(code);
+    if (code === "ArrowLeft") pressSide(-1);
+    else if (code === "ArrowRight") pressSide(1);
+    else if (code === "ArrowDown") {
+      downWait = DOWN_REPEAT;
+      softDrop();
+    } else if (code === "Space") hardDrop();
+    else turn(); // `↑` o `X`
+    emitHud();
+  }
+
+  function releaseKey(code: string) {
+    if (!keys.delete(code)) return;
+    if (code === "ArrowLeft") releaseSide(-1);
+    if (code === "ArrowRight") releaseSide(1);
+  }
+
   function onKeyDown(e: KeyboardEvent) {
     const key = e.key.toLowerCase();
     const isScrollKey = SCROLL_KEYS.has(e.code);
@@ -286,25 +314,24 @@ export function createCaida(
       start();
       return; // este `Espacio` empieza la partida, no suelta la pieza
     }
-    if (phase !== "running") return;
-
-    keys.add(e.code);
-    if (e.code === "ArrowLeft") pressSide(-1);
-    else if (e.code === "ArrowRight") pressSide(1);
-    else if (e.code === "ArrowDown") {
-      downWait = DOWN_REPEAT;
-      softDrop();
-    } else if (e.code === "Space") hardDrop();
-    else turn(); // `↑` o `X`
-    emitHud();
+    pressKey(e.code);
   }
 
   function onKeyUp(e: KeyboardEvent) {
     // macOS no avisa al soltar una tecla mientras Cmd está pulsada.
     if (e.key === "Meta") releaseKeys();
-    if (!keys.delete(e.code)) return;
-    if (e.code === "ArrowLeft") releaseSide(-1);
-    if (e.code === "ArrowRight") releaseSide(1);
+    releaseKey(e.code);
+  }
+
+  // ── Mando virtual ──
+  function press(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) pressKey(code);
+  }
+
+  function release(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) releaseKey(code);
   }
 
   function onVisibilityChange() {
@@ -527,5 +554,5 @@ export function createCaida(
   resizeObserver.observe(canvas);
   emitHud();
 
-  return { start, pause, resume, end, destroy };
+  return { start, pause, resume, end, destroy, press, release };
 }
