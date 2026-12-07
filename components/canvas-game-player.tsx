@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/button";
 import { GameHud } from "@/components/game-hud";
 import { GameOverModal } from "@/components/game-over-modal";
 import { SkinPicker, useSkin } from "@/components/skin-picker";
+import { TouchPad } from "@/components/touch-pad";
 import { useUser } from "@/components/user-provider";
 import type { CreateEngine, GameEngine, GameHudState } from "@/lib/game-engine";
 import type { Game } from "@/lib/games";
@@ -11,7 +13,13 @@ import { DEFAULT_SKIN, type SkinId } from "@/lib/skins";
 
 export type GameControl = { keys: string; action: string };
 
-// Pantalla táctil y sin ratón: los controles se cambian por el aviso del teclado.
+// Mando virtual de pantallas táctiles.
+export type TouchLayout = {
+  pad: ("left" | "right" | "up" | "down")[]; // flechas visibles de la cruceta
+  buttons: { action: "a" | "b"; label: string }[]; // botones de acción, de izquierda a derecha
+};
+
+// Pantalla táctil y sin ratón: se usa el mando virtual en vez del teclado.
 const TOUCH_HIDE = "[@media(any-pointer:coarse)_and_(not_(any-pointer:fine))]:hidden";
 const TOUCH_SHOW = "hidden [@media(any-pointer:coarse)_and_(not_(any-pointer:fine))]:block";
 
@@ -20,11 +28,19 @@ type CanvasGamePlayerProps = {
   createEngine: CreateEngine; // debe ser una función fija, no creada en cada render
   initialHud: GameHudState;
   controls: GameControl[];
+  touch: TouchLayout;
   skins?: boolean; // true: el juego ya tiene sus skins y muestra el selector
 };
 
 // Pantalla común de los juegos reales: barra, canvas, estados y ventana de fin.
-export function CanvasGamePlayer({ game, createEngine, initialHud, controls, skins = false }: CanvasGamePlayerProps) {
+export function CanvasGamePlayer({
+  game,
+  createEngine,
+  initialHud,
+  controls,
+  touch,
+  skins = false,
+}: CanvasGamePlayerProps) {
   const { user, loading } = useUser();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GameEngine>(null);
@@ -110,15 +126,19 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls, ski
                     </div>
                   ))}
                 </dl>
-                <p className={`${TOUCH_SHOW} pixel mx-auto my-[clamp(12px,3vw,32px)] text-[clamp(8px,1.4vw,13px)] leading-[1.8] text-yellow`}>
-                  NECESITAS UN TECLADO PARA JUGAR
-                </p>
                 {skins && (
-                  <div className="mb-[clamp(12px,2.5vw,28px)]">
+                  <div className="mb-[clamp(12px,2.5vw,28px)] [@media(any-pointer:coarse)_and_(not_(any-pointer:fine))]:mt-[clamp(12px,3vw,32px)]">
                     <SkinPicker gameId={game.id} value={skin} onSpace={() => engineRef.current?.start()} />
                   </div>
                 )}
-                <div className="pixel blink text-[clamp(8px,1.4vw,13px)] text-ink">PULSA ESPACIO PARA EMPEZAR</div>
+                <div className={`${TOUCH_HIDE} pixel blink text-[clamp(8px,1.4vw,13px)] text-ink`}>
+                  PULSA ESPACIO PARA EMPEZAR
+                </div>
+                <div className={`${TOUCH_SHOW} ${skins ? "" : "mt-[clamp(12px,3vw,32px)]"}`}>
+                  <Button pulse onClick={() => engineRef.current?.start()}>
+                    EMPEZAR
+                  </Button>
+                </div>
               </div>
             </div>
           )}
@@ -126,8 +146,11 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls, ski
             <div className="crt-content z-[5] bg-black/60">
               <div>
                 <div className="pixel neon-yellow text-[22px]">EN PAUSA</div>
-                <div className="mono mt-2.5 text-[11px] tracking-[0.16em] text-ink-dim">
+                <div className={`${TOUCH_HIDE} mono mt-2.5 text-[11px] tracking-[0.16em] text-ink-dim`}>
                   PULSA P O REANUDAR PARA CONTINUAR
+                </div>
+                <div className={`${TOUCH_SHOW} mono mt-2.5 text-[11px] tracking-[0.16em] text-ink-dim`}>
+                  PULSA REANUDAR PARA CONTINUAR
                 </div>
               </div>
             </div>
@@ -139,6 +162,14 @@ export function CanvasGamePlayer({ game, createEngine, initialHud, controls, ski
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      <TouchPad
+        layout={touch}
+        phase={hud.phase}
+        skin={engineSkin}
+        press={(action) => engineRef.current?.press(action)}
+        release={(action) => engineRef.current?.release(action)}
+      />
 
       {hud.phase === "over" && (
         <GameOverModal
