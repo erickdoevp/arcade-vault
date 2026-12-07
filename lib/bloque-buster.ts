@@ -1,7 +1,7 @@
 // Motor de BLOQUE BUSTER. Adaptado de references/started-games/04-arkanoid/ (game.js y levels.js).
 // No usa React: avisa de los cambios de puntos, vidas, nivel o estado con `onHud`.
 
-import type { GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
+import type { GameAction, GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
 
 const W = 800;
 const H = 600;
@@ -27,6 +27,13 @@ const BLOCKS_Y = 80;
 const START_LIVES = 3;
 const BLOCK_POINTS = 10;
 const LIFE_BONUS = 500;
+
+// Tecla equivalente a cada acción del mando virtual.
+const ACTION_KEYS: Partial<Record<GameAction, string>> = {
+  left: "ArrowLeft",
+  right: "ArrowRight",
+  a: "Space",
+};
 
 const MAX_FRAME = 0.05;
 // Paso fijo: el resultado no depende de los Hz. A la velocidad máxima son 1,1 unidades por paso (límite: 4).
@@ -217,6 +224,17 @@ export function createBloqueBuster(
     keys.clear();
   }
 
+  // Las usan el teclado y el mando virtual.
+  function pressKey(code: string) {
+    if (phase !== "running" || keys.has(code)) return;
+    keys.add(code);
+    if (code === "Space") launch();
+  }
+
+  function releaseKey(code: string) {
+    keys.delete(code);
+  }
+
   function onKeyDown(e: KeyboardEvent) {
     const isPauseKey = e.key.toLowerCase() === "p";
     const isScrollKey = SCROLL_KEYS.has(e.code);
@@ -240,16 +258,24 @@ export function createBloqueBuster(
       start();
       return; // este `Espacio` empieza la partida, no lanza la pelota
     }
-    if (phase !== "running") return;
-
-    keys.add(e.code);
-    if (e.code === "Space") launch();
+    pressKey(e.code);
   }
 
   function onKeyUp(e: KeyboardEvent) {
     // macOS no avisa al soltar una tecla mientras Cmd está pulsada.
     if (e.key === "Meta") releaseKeys();
-    keys.delete(e.code);
+    releaseKey(e.code);
+  }
+
+  // ── Mando virtual ──
+  function press(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) pressKey(code);
+  }
+
+  function release(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (code) releaseKey(code);
   }
 
   function onVisibilityChange() {
@@ -538,5 +564,5 @@ export function createBloqueBuster(
   resizeObserver.observe(canvas);
   emitHud();
 
-  return { start, pause, resume, end, destroy };
+  return { start, pause, resume, end, destroy, press, release };
 }

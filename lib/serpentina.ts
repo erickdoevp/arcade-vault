@@ -1,7 +1,7 @@
 // Motor de SERPENTINA. Reglas y dibujo propios.
 // No usa React: avisa de los cambios de puntos, nivel o estado con `onHud`.
 
-import type { GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
+import type { GameAction, GameEngine, GameHudState, GamePhase } from "@/lib/game-engine";
 
 const W = 800;
 const H = 600;
@@ -43,6 +43,13 @@ const DIRECTIONS = new Map<string, Cell>([
   ["KeyD", RIGHT],
 ]);
 const SCROLL_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"]);
+// Tecla equivalente a cada acción del mando virtual.
+const ACTION_KEYS: Partial<Record<GameAction, string>> = {
+  left: "ArrowLeft",
+  right: "ArrowRight",
+  up: "ArrowUp",
+  down: "ArrowDown",
+};
 
 const newSnake = (): Cell[] => [
   { x: 8, y: 9 },
@@ -277,9 +284,19 @@ export function createSerpentina(
   function finish() {
     phase = "over";
     turns = [];
+    held.clear();
   }
 
   // ── Teclado ──
+  // Acciones del mando mantenidas: cada toque gira una sola vez, como `e.repeat`.
+  const held = new Set<GameAction>();
+
+  // La usan el teclado y el mando virtual.
+  function pressKey(code: string) {
+    const next = DIRECTIONS.get(code);
+    if (next && phase === "running") turn(next);
+  }
+
   function onKeyDown(e: KeyboardEvent) {
     const key = e.key.toLowerCase();
     const isScrollKey = SCROLL_KEYS.has(e.code);
@@ -300,9 +317,21 @@ export function createSerpentina(
       else pause();
     } else if (e.code === "Space") {
       if (phase === "ready") start();
-    } else if (next && phase === "running") {
-      turn(next);
+    } else {
+      pressKey(e.code);
     }
+  }
+
+  // ── Mando virtual ──
+  function press(action: GameAction) {
+    const code = ACTION_KEYS[action];
+    if (!code || phase !== "running" || held.has(action)) return;
+    held.add(action);
+    pressKey(code);
+  }
+
+  function release(action: GameAction) {
+    held.delete(action);
   }
 
   function onVisibilityChange() {
@@ -497,6 +526,7 @@ export function createSerpentina(
   function start() {
     if (phase !== "ready" && phase !== "over") return;
     phase = "running";
+    held.clear();
     initGame();
     startLoop();
     emitHud();
@@ -506,6 +536,7 @@ export function createSerpentina(
     if (phase !== "running") return;
     phase = "paused";
     turns = [];
+    held.clear();
     stopLoop();
     draw();
     emitHud();
@@ -514,6 +545,7 @@ export function createSerpentina(
   function resume() {
     if (phase !== "paused") return;
     turns = [];
+    held.clear();
     phase = "running";
     startLoop();
     emitHud();
@@ -544,5 +576,5 @@ export function createSerpentina(
   resizeObserver.observe(canvas);
   emitHud();
 
-  return { start, pause, resume, end, destroy };
+  return { start, pause, resume, end, destroy, press, release };
 }
