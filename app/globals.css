@@ -26,6 +26,18 @@
   --line-2: rgba(255, 255, 255, 0.06);
   --pixel: "Press Start 2P", system-ui, monospace;
   --mono: "JetBrains Mono", "Courier Prime", "Courier New", monospace;
+  /* canvas games (NEÓN skin): flame, canvas background, glow radius */
+  --flame: rgba(255, 130, 0, 0.85);
+  --canvas-bg: #000;
+  --glow: 10;
+  /* CAÍDA pieces (NEÓN): extra colours and fill opacity of the tubes */
+  --purple: #b44dff;
+  --blue: #3d7bff;
+  --orange: #ff7700;
+  --fill-alpha: 0.4;
+  /* BLOQUE BUSTER blocks (NEÓN): colours with no platform token */
+  --red: #ff3b30;
+  --pink: #ff7ad9;
   color-scheme: dark;
 }
 
@@ -359,6 +371,102 @@
   .crt-bottom .led::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%;
     background: var(--green); box-shadow: 0 0 6px var(--green);
+  }
+
+  /* ===== game skins =====
+   * NEÓN uses :root. Each block redefines the tokens the engines read
+   * (see lib/skins.ts). Only looks change: never rules or sizes.
+   */
+  [data-skin="retro"] {
+    /* green phosphor monitor, almost monochrome, soft glow */
+    --cyan: #b6ffc4;
+    --magenta: #33e86a;
+    --yellow: #eaffe4;
+    --green: #33ff66;
+    --ink: #b6ffc4;
+    --ink-dim: #4c9a5e;
+    --ink-faint: #2c5c38;
+    --flame: rgba(140, 255, 160, 0.7);
+    --canvas-bg: #020c05;
+    --glow: 4;
+    --purple: #7dff9a;
+    --blue: #1fb84a;
+    --orange: #a8f060;
+    --fill-alpha: 0.15;
+    box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35, 0 30px 80px -20px rgba(51, 255, 102, 0.25);
+  }
+  [data-skin="retro"]::before { background: radial-gradient(120% 80% at 50% 30%, rgba(51, 255, 102, 0.05), transparent 60%); }
+  [data-skin="retro"] .crt-screen { box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 24px rgba(51, 255, 102, 0.18); }
+  [data-skin="retro"] .crt-screen::after {
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0 1px, transparent 1px 3px);
+  }
+  [data-skin="retro"] :is(.neon-cyan, .neon-yellow) { text-shadow: 0 0 4px currentColor; }
+  [data-skin="clasico"] {
+    /* 80s cabinet: black, flat primaries, no glow */
+    --cyan: #ffffff;
+    --magenta: #ff2b2b;
+    --yellow: #ffe600;
+    --green: #00d000;
+    --ink: #ffffff;
+    --ink-dim: #a0a0a0;
+    --ink-faint: #6a6a6a;
+    --flame: #ff8a00;
+    --canvas-bg: #000;
+    --glow: 0;
+    --purple: #b030ff;
+    --blue: #2050ff;
+    --orange: #ff8a00;
+    --fill-alpha: 1;
+    box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35;
+  }
+  [data-skin="clasico"]::before { background: none; }
+  [data-skin="clasico"] .crt-screen { box-shadow: none; }
+  [data-skin="clasico"] .crt-screen::after { background: none; }
+  [data-skin="clasico"] :is(.neon-cyan, .neon-yellow) { text-shadow: none; }
+  [data-skin="clasico"] .crt-bottom .led::before { box-shadow: none; }
+  /* BLOQUE BUSTER blocks: retro = shades of green, clasico = flat orange and blue */
+  [data-skin="retro"] { --red: #1f9e45; --pink: #8dffa6; }
+  [data-skin="clasico"] { --red: #ff8a00; --pink: #2050ff; }
+
+  /* skin picker: each option previews its own skin (fixed colours on purpose) */
+  .skin-chip {
+    display: inline-flex;
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 2px solid;
+    font-family: var(--pixel);
+    font-size: clamp(8px, 1.1vw, 10px);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    opacity: 0.5;
+    transition: opacity 120ms ease;
+  }
+  .skin-chip:hover,
+  .skin-chip:has(:checked) { opacity: 1; }
+  .skin-chip:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+  .skin-chip[data-option="neon"] {
+    color: #00f5ff;
+    border-color: #00f5ff;
+    background: rgba(0, 245, 255, 0.04);
+    text-shadow: 0 0 6px rgba(0, 245, 255, 0.7);
+    box-shadow: 0 0 8px rgba(0, 245, 255, 0.35);
+  }
+  .skin-chip[data-option="neon"]:has(:checked) { background: rgba(0, 245, 255, 0.18); }
+  .skin-chip[data-option="retro"] {
+    color: #7dff9a;
+    border-color: #2f8f48;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0 1px, transparent 1px 3px), #031a0a;
+    text-shadow: 0 0 4px rgba(125, 255, 154, 0.6);
+  }
+  .skin-chip[data-option="retro"]:has(:checked) { border-color: #7dff9a; }
+  .skin-chip[data-option="clasico"] {
+    color: #ffe600;
+    border-color: #ff2b2b;
+    background: #000;
+  }
+  .skin-chip[data-option="clasico"]:has(:checked) { background: #ffe600; color: #000; }
+  @media (prefers-reduced-motion: reduce) {
+    .skin-chip { transition: none; }
   }
 
   /* fake in-screen game */
