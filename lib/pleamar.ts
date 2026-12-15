@@ -106,6 +106,8 @@ type Theme = {
 const MAX_DPR = 2;
 const WATER_ALPHA = 0.12;
 const BOTTLE_SIZE = 14;
+const WARNING_Y = 110; // aviso `MAREA` centrado en (400, 110)
+const WARNING_PLATE_ALPHA = 0.85;
 function readTheme(el: Element): Theme {
   const css = getComputedStyle(el);
   const read = (name: string) => css.getPropertyValue(name).trim();
@@ -503,8 +505,23 @@ export function createPleamar(
       size,
       theme.label,
     );
-    if (warning > 0)
-      drawText(`MAREA ${level}`, W / 2, 110, size * 1.6, theme.warning, true);
+    if (warning > 0) drawWarning(`MAREA ${level}`, size * 1.6);
+  }
+  // El aviso cae sobre las rocas: una placa oscura detrás para que se lea entero.
+  function drawWarning(text: string, size: number) {
+    ctx.font = `${size}px ${theme.font}`;
+    const width = ctx.measureText(text).width + size * 1.6;
+    const height = size * 2.2;
+    ctx.globalAlpha = WARNING_PLATE_ALPHA;
+    ctx.fillStyle = theme.background;
+    ctx.fillRect(W / 2 - width / 2, WARNING_Y - height / 2, width, height);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = theme.warning;
+    ctx.lineWidth = 1.5;
+    setGlow(ctx, theme, theme.warning, 0.6);
+    ctx.strokeRect(W / 2 - width / 2, WARNING_Y - height / 2, width, height);
+    ctx.shadowBlur = 0;
+    drawText(text, W / 2, WARNING_Y, size, theme.warning, true);
   }
   // ── Bucle ──
   let frame: number | null = null;
