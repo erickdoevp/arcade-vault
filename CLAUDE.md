@@ -27,22 +27,23 @@ Read the specs for past decisions. When a spec and the code disagree, trust the 
 
 They live in `.agents/skills/`; `.claude/skills/` only has links to them. `skills-lock.json` tracks the three installed from GitHub.
 
-| Skill              | Use it for                                                                                                  |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `/spec`            | Writing the spec of a feature. Only the user can start it.                                                  |
-| `/spec-impl`       | Implementing an approved spec. Only the user can start it.                                                  |
-| `/nuevo-juego`     | Writing the spec of a playable game, or making a simulated one real. Made for this project; writes no code. |
-| `/frontend-design` | Any interface design.                                                                                       |
+| Skill              | Use it for                                                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/spec`            | Writing the spec of a feature. Only the user can start it.                                                                                                            |
+| `/spec-impl`       | Implementing an approved spec. Only the user can start it.                                                                                                            |
+| `/spec-impl-game`  | Implementing an approved game spec like `/spec-impl`, then running `skin-designer` and `mobile-porter` on that game, one after the other. Only the user can start it. |
+| `/nuevo-juego`     | Writing the spec of a playable game, or making a simulated one real. Made for this project; writes no code.                                                           |
+| `/frontend-design` | Any interface design.                                                                                                                                                 |
 
 ### Project agents
 
 They live in `.claude/agents/`.
 
-| Agent           | Use it for                                                                                                                                                                             |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `game-planner`  | Deciding which game to add or make real, and recording what the user accepts or rejects. It goes before `/nuevo-juego`; writes no specs and no code.                                   |
-| `game-jam`      | Turning a theme into one new game spec, without asking questions. Writes only `specs/game-jam/[game-id]/spec.md`, always as `Borrador`; writes no code.                                |
-| `skin-designer` | Checking that every game has at least three skins (`neon` by default, `retro`, `clasico`) and adding the missing ones in code. Changes only colours and glow, never rules or Supabase. |
+| Agent           | Use it for                                                                                                                                                                                                                                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `game-planner`  | Deciding which game to add or make real, and recording what the user accepts or rejects. It goes before `/nuevo-juego`; writes no specs and no code.                                                                                                                                                                               |
+| `game-jam`      | Turning a theme into one new game spec, without asking questions. Writes only `specs/game-jam/[game-id]/spec.md`, always as `Borrador`; writes no code.                                                                                                                                                                            |
+| `skin-designer` | Checking that every game has at least three skins (`neon` by default, `retro`, `clasico`) and adding the missing ones in code. Changes only colours and glow, never rules or Supabase.                                                                                                                                             |
 | `mobile-porter` | Checking that every page and the touch pad of the real games work on a phone (portrait, landscape, home screen), following SPEC 10. Records the state in `references/mobile-audit.md` and fixes one page or game per run, only the one the user names. Reviews the code, without Playwright. Never changes game rules or Supabase. |
 
 `game-planner` keeps its suggestions in `references/game-suggestions-todo.md` and its reasons in `.claude/agent-memory/game-planner/`. Both are shared through git. Let the agent update them.
