@@ -1,6 +1,6 @@
 # SPEC NN — PLEAMAR jugable y con ranking
 
-> **Estado:** Borrador
+> **Estado:** Implementado
 > **Tema:** El océano.
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-03
@@ -264,71 +264,71 @@ Para probar la victoria y los casos raros se puede ejecutar el motor con un esta
 
 **Juego**
 
-- [ ] Empieza con 0 puntos, 3 vidas, nivel 1 y la marea en y = 330.
-- [ ] La marea se mueve a 360 por segundo, sin inercia, y no sale de y = 150 a 510.
-- [ ] `↑` y `W` suben; `↓` y `S` bajan; al mantenerlas, la marea sigue moviéndose.
-- [ ] Con subir y bajar a la vez la marea no se mueve, y pulsar las dos teclas de un mismo sentido no la acelera.
-- [ ] Todos los barcos están siempre a la altura exacta de la marea.
-- [ ] Hay 4 pasos con centro en x = 130, 310, 490 y 670.
-- [ ] El centro de cada hueco está entre 240 y 420 y dista al menos 60 del paso anterior.
-- [ ] Los 8 niveles usan la velocidad, la distancia y el hueco de la tabla.
-- [ ] Salen 6 barcos por nivel, cada uno desde x = -14.
-- [ ] Un barco dentro del paso se hunde si la marea sale del margen, también a mitad del cruce.
-- [ ] Justo en el borde del margen no se hunde.
-- [ ] Fuera de los pasos, ningún barco se hunde.
-- [ ] Hundirse resta 1 vida, no da 100 puntos y deja seguir a los demás barcos.
-- [ ] Cada barco que llega a x = 814 da 100 puntos una sola vez.
-- [ ] Al salir cada barco aparece una botella en un paso libre; si los 4 están llenos, no aparece.
-- [ ] La botella sale arriba o abajo, a la distancia de la tabla.
-- [ ] Recoger una botella a 12 o menos de la marea da 50 puntos una sola vez.
-- [ ] Un barco que choca no recoge la botella en ese paso del motor.
-- [ ] Completar un nivel sin hundidos da 200 puntos; con algún hundido, 0.
-- [ ] Al cambiar de nivel, los pasos son nuevos, no hay botellas, la marea vuelve a 330 y se conservan puntos y vidas.
-- [ ] El aviso dura 1,5 segundos en cada nivel, sin barcos y con la marea ya controlable.
-- [ ] Con 0 vidas se abre `FIN DEL JUEGO`, aunque fuera el último barco del nivel 8, sin premio.
-- [ ] Al completar el nivel 8 se abre `¡VICTORIA!` y se suman 500 puntos por vida.
-- [ ] Una partida perfecta termina con 10.300 puntos.
-- [ ] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa, sin premio.
-- [ ] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
-- [ ] Dos barcos nunca están dentro de pasos a la vez.
-- [ ] Esperar sin pulsar nada no da puntos por sí solo, salvo los de barcos que pasen.
-- [ ] Cada elemento usa su color de la tabla y el agua se dibuja sobre la roca.
-- [ ] El barco hundido se ve magenta y se apaga en 0,4 segundos.
-- [ ] `BARCOS` muestra cuántos barcos del nivel se han resuelto.
-- [ ] El inicio muestra el mar y los pasos, sin barcos ni botellas.
-- [ ] Con la partida en marcha, `Espacio` no hace nada.
-- [ ] Las teclas se ignoran en campos, botones y enlaces, y con Ctrl, Cmd o Alt.
-- [ ] Nada se mueve hasta pulsar `Espacio`, y ese toque no hace otra acción.
-- [ ] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo, tampoco el del aviso.
-- [ ] Cambiar de pestaña o ventana pausa y no reanuda solo.
-- [ ] Pausar con una tecla pulsada no la deja activada.
-- [ ] Tras `REANUDAR`, las teclas controlan el juego y `Espacio` no pulsa el botón.
-- [ ] `JUGAR DE NUEVO` reinicia todos los valores.
-- [ ] Entrar y salir cinco veces no acelera el juego ni repite acciones.
-- [ ] El juego va igual de rápido a 60 y 120 Hz.
-- [ ] No hay atajos que permitan conseguir puntos sin jugar.
-- [ ] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
+- [x] Empieza con 0 puntos, 3 vidas, nivel 1 y la marea en y = 330.
+- [x] La marea se mueve a 360 por segundo, sin inercia, y no sale de y = 150 a 510.
+- [x] `↑` y `W` suben; `↓` y `S` bajan; al mantenerlas, la marea sigue moviéndose.
+- [x] Con subir y bajar a la vez la marea no se mueve, y pulsar las dos teclas de un mismo sentido no la acelera.
+- [x] Todos los barcos están siempre a la altura exacta de la marea.
+- [x] Hay 4 pasos con centro en x = 130, 310, 490 y 670.
+- [x] El centro de cada hueco está entre 240 y 420 y dista al menos 60 del paso anterior.
+- [x] Los 8 niveles usan la velocidad, la distancia y el hueco de la tabla.
+- [x] Salen 6 barcos por nivel, cada uno desde x = -14.
+- [x] Un barco dentro del paso se hunde si la marea sale del margen, también a mitad del cruce.
+- [x] Justo en el borde del margen no se hunde.
+- [x] Fuera de los pasos, ningún barco se hunde.
+- [x] Hundirse resta 1 vida, no da 100 puntos y deja seguir a los demás barcos.
+- [x] Cada barco que llega a x = 814 da 100 puntos una sola vez.
+- [x] Al salir cada barco aparece una botella en un paso libre; si los 4 están llenos, no aparece.
+- [x] La botella sale arriba o abajo, a la distancia de la tabla.
+- [x] Recoger una botella a 12 o menos de la marea da 50 puntos una sola vez.
+- [x] Un barco que choca no recoge la botella en ese paso del motor.
+- [x] Completar un nivel sin hundidos da 200 puntos; con algún hundido, 0.
+- [x] Al cambiar de nivel, los pasos son nuevos, no hay botellas, la marea vuelve a 330 y se conservan puntos y vidas.
+- [x] El aviso dura 1,5 segundos en cada nivel, sin barcos y con la marea ya controlable.
+- [x] Con 0 vidas se abre `FIN DEL JUEGO`, aunque fuera el último barco del nivel 8, sin premio.
+- [x] Al completar el nivel 8 se abre `¡VICTORIA!` y se suman 500 puntos por vida.
+- [x] Una partida perfecta termina con 10.300 puntos.
+- [x] `FIN` abre `FIN DEL JUEGO` durante la partida y la pausa, sin premio.
+- [x] Tras ganar y jugar de nuevo, una derrota muestra `FIN DEL JUEGO`.
+- [x] Dos barcos nunca están dentro de pasos a la vez.
+- [x] Esperar sin pulsar nada no da puntos por sí solo, salvo los de barcos que pasen.
+- [x] Cada elemento usa su color de la tabla y el agua se dibuja sobre la roca.
+- [x] El barco hundido se ve magenta y se apaga en 0,4 segundos.
+- [x] `BARCOS` muestra cuántos barcos del nivel se han resuelto.
+- [x] El inicio muestra el mar y los pasos, sin barcos ni botellas.
+- [x] Con la partida en marcha, `Espacio` no hace nada.
+- [x] Las teclas se ignoran en campos, botones y enlaces, y con Ctrl, Cmd o Alt.
+- [x] Nada se mueve hasta pulsar `Espacio`, y ese toque no hace otra acción.
+- [x] `P` y el botón pausan y reanudan; en pausa no avanza ningún tiempo, tampoco el del aviso.
+- [x] Cambiar de pestaña o ventana pausa y no reanuda solo.
+- [x] Pausar con una tecla pulsada no la deja activada.
+- [x] Tras `REANUDAR`, las teclas controlan el juego y `Espacio` no pulsa el botón.
+- [x] `JUGAR DE NUEVO` reinicia todos los valores.
+- [x] Entrar y salir cinco veces no acelera el juego ni repite acciones.
+- [x] El juego va igual de rápido a 60 y 120 Hz.
+- [x] No hay atajos que permitan conseguir puntos sin jugar.
+- [x] En una pantalla táctil sin ratón se ve `NECESITAS UN TECLADO PARA JUGAR`.
 
 **Catálogo y ranking**
 
-- [ ] PLEAMAR aparece al final del catálogo y en el filtro `ARCADE`; su ficha dice `TECLADO`.
-- [ ] La portada se distingue en miniatura, a 375 px y en la ficha.
-- [ ] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
-- [ ] Con sesión, guardar crea una sola marca con los puntos de la barra, tanto al ganar como al perder.
-- [ ] Un invitado no puede guardar y ve el enlace para entrar.
-- [ ] Con 0 puntos no se puede guardar.
-- [ ] Se aceptan 10300 puntos y se rechazan 10301.
-- [ ] La marca aparece en la ficha, el Salón y la biblioteca.
-- [ ] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
+- [x] PLEAMAR aparece al final del catálogo y en el filtro `ARCADE`; su ficha dice `TECLADO`.
+- [x] La portada se distingue en miniatura, a 375 px y en la ficha.
+- [x] Antes de la segunda migración, la ficha y el final muestran que el ranking no está disponible.
+- [x] Con sesión, guardar crea una sola marca con los puntos de la barra, tanto al ganar como al perder.
+- [x] Un invitado no puede guardar y ve el enlace para entrar.
+- [x] Con 0 puntos no se puede guardar.
+- [x] Se aceptan 10300 puntos y se rechazan 10301.
+- [x] La marca aparece en la ficha, el Salón y la biblioteca.
+- [x] Los SQL del repo coinciden con los aplicados y no hay avisos nuevos de seguridad.
 
 **General**
 
-- [ ] ASTEROIDES, BLOQUE BUSTER, CAÍDA, SERPENTINA y GLOTÓN (simulado) funcionan igual que antes.
-- [ ] La partida no pide imágenes ni sonidos a la red.
-- [ ] A 375 px no hay scroll horizontal.
-- [ ] Las teclas del juego no mueven la página.
-- [ ] La consola no muestra errores ni avisos de hidratación.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] ASTEROIDES, BLOQUE BUSTER, CAÍDA, SERPENTINA y GLOTÓN (simulado) funcionan igual que antes.
+- [x] La partida no pide imágenes ni sonidos a la red.
+- [x] A 375 px no hay scroll horizontal.
+- [x] Las teclas del juego no mueven la página.
+- [x] La consola no muestra errores ni avisos de hidratación.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ---
 
