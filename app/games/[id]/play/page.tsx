@@ -5,6 +5,7 @@ import { BloqueBusterPlayer } from "@/components/bloque-buster-player";
 import { CaidaPlayer } from "@/components/caida-player";
 import { GamePlayer } from "@/components/game-player";
 import { LoadError } from "@/components/load-error";
+import { PleamarPlayer } from "@/components/pleamar-player";
 import { SerpentinaPlayer } from "@/components/serpentina-player";
 import { attempt, getGame, getGames } from "@/lib/catalog";
 
@@ -32,5 +33,6 @@ async function GamePlay({ params }: { params: PageProps<"/games/[id]/play">["par
   if (game.id === "caida") return <CaidaPlayer game={game} />;
   if (game.id === "bloque-buster") return <BloqueBusterPlayer game={game} />;
   if (game.id === "serpentina") return <SerpentinaPlayer game={game} />;
+  if (game.id === "pleamar") return <PleamarPlayer game={game} />;
   return <GamePlayer game={game} />;
 }

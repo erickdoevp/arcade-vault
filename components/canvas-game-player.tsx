@@ -28,7 +28,7 @@ type CanvasGamePlayerProps = {
   createEngine: CreateEngine; // debe ser una función fija, no creada en cada render
   initialHud: GameHudState;
   controls: GameControl[];
-  touch: TouchLayout;
+  touch?: TouchLayout; // sin valor: el juego no tiene mando y en táctil pide un teclado
   skins?: boolean; // true: el juego ya tiene sus skins y muestra el selector
 };
 
@@ -138,9 +138,15 @@ export function CanvasGamePlayer({
                     PULSA ESPACIO PARA EMPEZAR
                   </div>
                   <div className={`${TOUCH_SHOW} ${skins ? "" : "mt-[clamp(12px,3vw,32px)]"}`}>
-                    <Button pulse onClick={() => engineRef.current?.start()}>
-                      EMPEZAR
-                    </Button>
+                    {touch ? (
+                      <Button pulse onClick={() => engineRef.current?.start()}>
+                        EMPEZAR
+                      </Button>
+                    ) : (
+                      <div className="pixel text-[clamp(8px,1.4vw,13px)] leading-relaxed text-magenta">
+                        NECESITAS UN TECLADO PARA JUGAR
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -166,14 +172,16 @@ export function CanvasGamePlayer({
           </div>
         </div>
 
-        <TouchPad
-          layout={touch}
-          phase={hud.phase}
-          skin={engineSkin}
-          press={(action) => engineRef.current?.press(action)}
-          release={(action) => engineRef.current?.release(action)}
-          className="touch-landscape:col-span-full touch-landscape:row-start-1 touch-landscape:mt-0 touch-landscape:items-center"
-        />
+        {touch && (
+          <TouchPad
+            layout={touch}
+            phase={hud.phase}
+            skin={engineSkin}
+            press={(action) => engineRef.current?.press(action)}
+            release={(action) => engineRef.current?.release(action)}
+            className="touch-landscape:col-span-full touch-landscape:row-start-1 touch-landscape:mt-0 touch-landscape:items-center"
+          />
+        )}
       </div>
 
       {hud.phase === "over" && (
