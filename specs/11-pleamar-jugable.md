@@ -1,6 +1,6 @@
 # SPEC NN — PLEAMAR jugable y con ranking
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Tema:** El océano.
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-03
